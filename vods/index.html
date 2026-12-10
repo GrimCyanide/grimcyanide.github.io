@@ -65,204 +65,208 @@
     }
     </script>
     <style>
-        :root{--bg:#0b0e11;--surface:#14181d;--surface-alt:#181c22;--border:#252a30;--text:#c8cdd2;--muted:#959ba5;--accent:#e85d75;--accent-soft:rgba(232,93,117,0.15);--amber:#d2991d;--green:#4ade80;--red:#e85d75;--blue:#1d5cc2;--teal:#2dd4bf;--badge-bg:rgba(48,54,61,0.8);--radius:0px;--font:system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'SF Mono','Cascadia Code','Fira Code',monospace;--rating-font-size:1.1em;--title-font-size:0.82em;--status-font-size:0.68em;--badge-font-size:1.0em;--card-width:220px}
+        :root{
+            --bg:#0f1114;
+            --surface:#16191e;
+            --surface-alt:#1b1f25;
+            --border:#262b32;
+            --text:#d6dade;
+            --muted:#8c929b;
+            --accent:#e85d75;
+            --accent-soft:rgba(232,93,117,0.12);
+            --green:#67c08a;
+            --red:#e08591;
+            --blue:#7aa9dd;
+            --teal:#54c4b5;
+            --amber:#d4a94a;
+            --radius:6px;
+            --font:system-ui,-apple-system,'Segoe UI',sans-serif;
+            --title-font-size:0.85em;
+            --card-width:293px;
+        }
         *{box-sizing:border-box}
-        body{background:var(--bg);color:var(--text);font-family:var(--font);margin:0;padding:0;min-height:100vh;line-height:1.5;font-size:15px}
         html{overflow-y:scroll;scrollbar-gutter:stable}
-        .nav-bar{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-        .nav-links{display:flex;gap:4px;flex-wrap:wrap}
-        .nav-link{background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 14px;text-decoration:none;color:var(--muted);font-size:0.8em;font-weight:500;transition:all 0.15s}
-        .nav-link:hover{border-color:var(--border);color:var(--text)}
-        .nav-link.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-        .container{width:95%;margin:0 auto;padding:20px 0 40px}
-        .header{text-align:center;margin-bottom:20px}
-        .header h1{font-size:2em;margin:0 0 4px 0;font-weight:700;letter-spacing:-0.5px}
-        .header .subtitle{color:var(--muted);font-size:0.95em;margin:0}
-        .stats-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:20px}
-        .stat-item{background:var(--surface);border:1px solid var(--border);border-radius:0;padding:10px 16px;text-align:center;min-width:90px;cursor:pointer;transition:border-color 0.2s}
-        .stat-item:hover{border-color:var(--accent)}
-        .stat-item.active{border-color:var(--accent);background:var(--accent-soft)}
-        .stat-value{font-size:1.2em;font-weight:700;font-family:var(--mono);color:var(--text)}
-        .stat-label{font-size:0.65em;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-top:2px}
-        .filters-section{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;align-items:center;justify-content:center}
-        .filter-group{display:flex;align-items:center;gap:6px}
-        .filter-group label{color:var(--muted);font-size:0.8em;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;white-space:nowrap}
-        .filter-group select,.filter-group input{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:0;padding:8px 12px;font-family:var(--font);font-size:0.88em;outline:none;transition:border 0.2s;min-width:120px;cursor:pointer}
-        .filter-group select:hover,.filter-group input:hover{border-color:var(--accent)}
-        .filter-group select:focus,.filter-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-        .filter-group select option,.filter-group optgroup{background:var(--surface);color:var(--text)}
-        .filter-group optgroup{font-weight:700;color:var(--muted);font-style:normal}
-        .search-input{min-width:200px!important;flex:1;max-width:280px}
-        .sort-group{display:flex;align-items:center;gap:6px}
-        .sort-group label{color:var(--muted);font-size:0.8em;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;white-space:nowrap}
-        .sort-group select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:0;padding:8px 12px;font-family:var(--font);font-size:0.88em;outline:none;transition:border 0.2s;cursor:pointer;min-width:160px}
-        .sort-group select:hover{border-color:var(--accent)}
-        .sort-group select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-        .sort-group select option,.sort-group optgroup{background:var(--surface);color:var(--text)}
-        .sort-group optgroup{font-weight:700;color:var(--muted);font-style:normal}
-        .surprise-btn{white-space:nowrap}
-        .view-mode-toggle{display:flex;gap:4px}
-        .view-mode-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:6px 14px;cursor:pointer;font-family:var(--font);font-size:0.78em;font-weight:500;border-radius:4px;transition:all 0.15s;text-transform:uppercase;letter-spacing:0.5px}
-        .view-mode-btn:hover{border-color:var(--accent);color:var(--text)}
-        .view-mode-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-        .view-toggle-desktop{display:flex;align-items:center;gap:8px}
-        .view-toggle-mobile{display:none;align-items:center;gap:4px}
-        .view-toggle-label{font-size:0.68em;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;font-weight:500;white-space:nowrap}
-        .column-slider{-webkit-appearance:none;appearance:none;width:100px;height:6px;background:var(--border);border-radius:0;outline:none;cursor:pointer}
-        .column-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer}
-        .column-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer;border:none}
-        .view-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:6px 12px;cursor:pointer;font-family:var(--font);font-size:0.78em;font-weight:500;border-radius:4px;transition:all 0.15s;text-transform:uppercase;letter-spacing:0.5px}
-        .view-btn:hover{border-color:var(--accent);color:var(--text)}
-        .view-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-        .result-count{color:var(--muted);font-size:0.82em;margin-bottom:16px;font-family:var(--mono);text-align:center}
-        .games-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;align-items:stretch}
+        body{background:var(--bg);color:var(--text);font-family:var(--font);margin:0;min-height:100vh;line-height:1.5;font-size:15px}
+        a{color:inherit}
+
+        .nav-bar{position:sticky;top:0;z-index:100;background:rgba(15,17,20,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+        .nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+        .nav-link{padding:6px 12px;text-decoration:none;color:var(--muted);font-size:0.85em;font-weight:500;border-radius:6px;transition:color .15s,background .15s}
+        .nav-link:hover{color:var(--text)}
+        .nav-link.active{color:var(--accent);background:var(--accent-soft)}
+
+        .page-head{max-width:720px;margin:0 auto;padding:40px 24px 24px;text-align:center}
+        .page-head h1{font-size:1.6em;font-weight:600;margin:0 0 8px;letter-spacing:-0.3px}
+        .page-head p{margin:0;color:var(--muted);font-size:0.92em;line-height:1.55}
+
+        .container{width:95%;margin:0 auto;padding:0 0 60px}
+
+        .stats{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin-bottom:16px;font-size:0.85em;color:var(--muted)}
+        .stat{background:none;border:none;color:var(--muted);font:inherit;cursor:pointer;padding:2px 4px;border-radius:4px;transition:color .15s}
+        .stat b{color:var(--text);font-weight:600;margin-right:2px}
+        .stat:hover b,.stat.active b{color:var(--accent)}
+        .stat.static{cursor:default}
+        .stat.static b{color:var(--text)}
+        .stat-sep{color:var(--border)}
+
+        .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:20px}
+        .filters select,.filters input,.filters .btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 10px;font-family:var(--font);font-size:0.85em;outline:none;transition:border-color .15s}
+        .filters select:hover,.filters input:hover,.filters .btn:hover{border-color:var(--accent)}
+        .filters select:focus,.filters input:focus{border-color:var(--accent)}
+        .filters input{min-width:180px}
+        .filters select option,.filters select optgroup{background:var(--surface);color:var(--text)}
+        .filters select optgroup{font-weight:600;color:var(--muted);font-style:normal}
+        .sort-group{display:inline-flex}
+        .btn{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 12px;font:inherit;font-size:0.85em;cursor:pointer;border-radius:6px;transition:border-color .15s}
+        .btn:hover{border-color:var(--accent)}
+
+        .result-count{color:var(--muted);font-size:0.8em;text-align:center;margin-bottom:18px}
+
+        .games-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;align-items:flex-start}
         .games-grid .game-card{width:var(--card-width);flex-shrink:0}
-        .year-divider{flex-basis:100%;text-align:center;color:var(--muted);font-family:var(--mono);font-size:0.75em;padding:8px 0 4px 0;margin-top:8px;border-top:1px solid var(--border);letter-spacing:1px;text-transform:uppercase}
-        .year-divider:first-child{margin-top:0;border-top:none}
-        .game-card{background:var(--surface);border:1px solid var(--border);border-radius:0;overflow:hidden;transition:border-color 0.2s;cursor:pointer;display:flex;flex-direction:column;align-self:stretch}
-        .game-card:hover{border-color:var(--accent)}
-        .game-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-        .game-card.skeleton{cursor:default;pointer-events:none;min-height:200px}
-        .game-card.skeleton:hover{border-color:var(--border)}
-        .game-card.finished-card:hover{border-color:var(--green)}
-        .game-card.unfinished-card:hover{border-color:var(--red)}
-        .game-card.backlog-card:hover{border-color:var(--blue)}
-        .card-poster{width:100%;aspect-ratio:2/3;background:var(--surface-alt);overflow:hidden;position:relative;flex-shrink:0}
+
+        .game-card{display:flex;flex-direction:column;cursor:pointer}
+        .game-card:hover .card-poster{border-color:var(--accent)}
+        .game-card:focus-visible{outline:none}
+        .game-card:focus-visible .card-poster{outline:2px solid var(--accent);outline-offset:2px}
+
+        .card-poster{position:relative;width:100%;aspect-ratio:2/3;background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:border-color .15s}
         .card-poster img{width:100%;height:100%;object-fit:cover;display:block}
-        .card-poster .poster-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3em;font-weight:700;color:var(--accent);background:linear-gradient(135deg,var(--surface-alt),var(--accent-soft))}
-        .card-poster .skeleton-shimmer{width:100%;height:100%;background:var(--border)}
-        .card-rating{position:absolute;bottom:0;left:0;right:0;height:8%;display:flex;align-items:center;justify-content:center;padding:0 2%;pointer-events:none;background:rgba(0,0,0,0.7)}
-        .card-rating span{font-size:var(--rating-font-size);font-weight:700;font-family:var(--mono);color:#fff;white-space:nowrap}
-        .card-rating span.rating-high{color:var(--green)}
-        .card-rating span.rating-mid{color:var(--amber)}
-        .card-rating span.rating-low{color:var(--red)}
-        .card-status-new{background:var(--surface-alt);display:flex;align-items:center;justify-content:center;gap:8px;height:1.5em;padding:0 0.5em;font-size:var(--status-font-size);font-weight:700;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.3px;white-space:nowrap;flex-shrink:0;box-sizing:border-box}
-        .card-status-new .notes-prefix{color:var(--blue);font-size:1.15em;line-height:1;display:inline-flex;align-items:center}
-        .card-status-new.finished{color:var(--green)}
-        .card-status-new.unfinished{color:var(--red)}
-        .card-status-new.backlog{color:var(--blue)}
-        .recent-badge{position:absolute;top:2%;left:2%;background:rgba(0,0,0,0.7);color:#fff;padding:1.5% 3%;border-radius:0;font-size:var(--badge-font-size);font-weight:700;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.5px;pointer-events:none}
-        .recent-badge.new-video{background:rgba(45,212,191,0.8);color:#000}
-        .total-duration{position:absolute;bottom:9%;right:2%;background:rgba(0,0,0,0.65);color:#fff;padding:1.5% 3%;border-radius:0;font-size:var(--badge-font-size);font-weight:700;font-family:var(--mono);pointer-events:none;z-index:5}
-        .part-duration{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.8);color:#fff;padding:2px 6px;border-radius:0;font-size:0.65em;font-weight:700;font-family:var(--mono)}
-        .part-new-badge{position:absolute;top:6px;left:6px;background:rgba(45,212,191,0.85);color:#000;padding:2px 7px;border-radius:0;font-size:0.6em;font-weight:700;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.5px}
-        .card-body{height:2.6em;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-sizing:border-box;flex-shrink:0}
-        .card-title{font-weight:700;font-size:var(--title-font-size);line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;padding:0 0.56em}
-        .card-body .skeleton-line{height:12px;background:var(--border);border-radius:0;width:70%;margin:0 auto}
-        .no-results{text-align:center;color:var(--muted);padding:48px 16px;font-size:0.95em;flex-basis:100%}
-        .no-results button{cursor:pointer;font-family:var(--font)}
-        .footer{text-align:center;color:var(--muted);font-size:0.78em;padding-top:20px;border-top:1px solid var(--border);margin-top:40px}
-        .footer a{color:var(--muted);text-decoration:none}
-        .footer a:hover{color:var(--accent)}
-        .games-grid.list-mode{display:block;max-width:1700px;margin:0 auto;width:100%}
-        .list-header{display:flex;gap:20px;align-items:center;padding:14px 18px;border-bottom:2px solid var(--border);font-size:0.78em;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);font-weight:600;font-family:var(--mono)}
-        .list-header > div{cursor:pointer;user-select:none;transition:color 0.15s;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-        .list-header > div:hover{color:var(--text)}
-        .list-header > div.active{color:var(--accent)}
-        .list-header > div .sort-arrow{margin-left:5px;font-size:0.9em;opacity:0.5}
-        .list-header > div.active .sort-arrow{opacity:1}
-        .lh-poster{width:50px;flex-shrink:0}
-        .lh-id{flex:0.8 1 60px;min-width:60px;text-align:center}
-        .lh-title{flex:6 1 250px;min-width:250px;text-align:left}
-        .lh-rating{flex:1.2 1 70px;min-width:70px;text-align:center}
-        .lh-start{flex:1.6 1 90px;min-width:90px;text-align:center}
-        .lh-end{flex:1.6 1 90px;min-width:90px;text-align:center}
-        .lh-status{flex:2 1 110px;min-width:110px;text-align:center}
-        .lh-notes{flex:0.8 1 45px;min-width:45px;text-align:center}
-        .lh-duration{flex:1.2 1 80px;min-width:80px;text-align:right}
-        .list-row{display:flex;gap:20px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s;font-size:0.95em}
-        .list-row:hover{background:var(--surface-alt)}
-        .list-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-        .lr-poster{width:50px;flex-shrink:0;aspect-ratio:2/3;background:var(--surface-alt);overflow:hidden;position:relative}
-        .lr-poster img{width:100%;height:100%;object-fit:cover;display:block}
-        .lr-poster .poster-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:1.3em;font-weight:700;color:var(--accent);background:linear-gradient(135deg,var(--surface-alt),var(--accent-soft))}
-        .lr-id{flex:0.8 1 60px;min-width:60px;text-align:center;font-family:var(--mono);font-size:0.92em;color:var(--muted)}
-        .lr-title{flex:6 1 250px;min-width:250px;font-size:1.1em;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
-        .lr-rating{flex:1.2 1 70px;min-width:70px;text-align:center;font-family:var(--mono);font-size:1em;font-weight:700;color:var(--text)}
-        .lr-rating.rating-high{color:var(--green)}
-        .lr-rating.rating-mid{color:var(--amber)}
-        .lr-rating.rating-low{color:var(--red)}
-        .lr-start,.lr-end{flex:1.6 1 90px;min-width:90px;text-align:center;font-family:var(--mono);font-size:0.82em;color:var(--muted)}
-        .lr-status{flex:2 1 110px;min-width:110px;text-align:center;font-family:var(--mono);font-size:0.82em;font-weight:700;letter-spacing:0.3px}
-        .lr-status.finished{color:var(--green)}
-        .lr-status.unfinished{color:var(--red)}
-        .lr-status.backlog{color:var(--blue)}
-        .lr-notes{flex:0.8 1 45px;min-width:45px;text-align:center;font-size:1.1em;font-weight:700}
-        .lr-notes.has-notes{color:var(--blue)}
-        .lr-notes.no-notes{color:var(--border)}
-        .lr-duration{flex:1.2 1 80px;min-width:80px;text-align:right;font-family:var(--mono);font-size:0.9em;color:var(--text)}
-        .popup-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:999;justify-content:center;align-items:center;padding:20px}
+        .poster-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4em;font-weight:600;color:var(--muted);background:var(--surface-alt)}
+
+        .tag-new{position:absolute;top:8px;left:8px;background:var(--teal);color:#0b1210;font-size:0.6em;font-weight:700;letter-spacing:0.6px;padding:2px 6px;border-radius:3px;text-transform:uppercase;z-index:2}
+        .dot-recent{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,0,0,0.4);z-index:2}
+
+        .card-info{padding:8px 2px 0;display:flex;flex-direction:column;gap:3px;text-align:center}
+        .card-title{font-size:var(--title-font-size);font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .card-meta{font-size:0.75em;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px}
+        .meta-sep{color:var(--border)}
+        .meta-rating{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text)}
+        .meta-rating.rating-high{color:var(--green)}
+        .meta-rating.rating-mid{color:var(--amber)}
+        .meta-rating.rating-low{color:var(--red)}
+        .meta-status.finished{color:var(--green)}
+        .meta-status.unfinished{color:var(--red)}
+        .meta-status.backlog{color:var(--blue)}
+        .meta-note{color:var(--blue)}
+
+        .skeleton{pointer-events:none}
+        .skeleton-shimmer{width:100%;height:100%;background:linear-gradient(90deg,var(--surface),var(--surface-alt),var(--surface));background-size:200% 100%;animation:shimmer 1.4s infinite}
+        .skeleton-line{height:10px;background:var(--surface-alt);border-radius:3px;margin:6px auto}
+        @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+        .year-divider{flex-basis:100%;text-align:center;color:var(--muted);font-size:0.95em;letter-spacing:0.3px;text-transform:uppercase;padding:20px 0 8px;margin-top:8px;font-weight:500}
+        .year-divider:first-child{margin-top:0}
+
+        .no-results{text-align:center;color:var(--muted);padding:48px 16px;font-size:0.92em;flex-basis:100%}
+
+        .popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999;justify-content:center;align-items:center;padding:20px}
         .popup-overlay.active{display:flex}
-        .popup-inner{background:var(--surface);border:1px solid var(--border);border-radius:0;padding:28px;max-width:1100px;width:95%;max-height:90vh;display:flex;flex-direction:column;position:relative}
-        .popup-scroll{overflow-y:auto;flex:1;padding-right:8px}
-        .popup-scroll::-webkit-scrollbar{width:5px}
-        .popup-scroll::-webkit-scrollbar-track{background:transparent}
-        .popup-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:0}
-        .popup-inner h2{margin:0 0 4px 0;font-size:1.4em}
-        .popup-close-top{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--muted);font-size:1.4em;cursor:pointer;padding:4px 8px;line-height:1;z-index:10;transition:color 0.15s}
-        .popup-close-top:hover{color:var(--accent)}
-        .popup-meta{color:var(--muted);font-size:1.05em;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
-        .popup-meta span{margin-right:20px;font-weight:700;color:var(--text)}
-        .copy-link-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 10px;font-size:0.72em;border-radius:0;cursor:pointer;font-family:var(--font);transition:border-color 0.15s,color 0.15s;text-transform:uppercase;letter-spacing:0.4px}
+        .popup-inner{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px;max-width:1000px;width:95%;max-height:90vh;display:flex;flex-direction:column;position:relative}
+        .popup-scroll{overflow-y:auto;flex:1;padding-right:6px}
+        .popup-scroll::-webkit-scrollbar{width:6px}
+        .popup-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+        .popup-inner h2{margin:0 0 6px;font-size:1.3em;font-weight:600;padding-right:30px}
+        .popup-close-top{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--muted);font-size:1.4em;cursor:pointer;line-height:1;padding:4px 8px;transition:color .15s}
+        .popup-close-top:hover{color:var(--text)}
+        .popup-meta{color:var(--muted);font-size:0.85em;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+        .popup-meta span{color:var(--text)}
+        .copy-link-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 10px;font-size:0.72em;border-radius:4px;cursor:pointer;font-family:var(--font);transition:border-color .15s,color .15s}
         .copy-link-btn:hover{border-color:var(--accent);color:var(--accent)}
-        .popup-notes{color:var(--muted);font-size:0.95em;margin-bottom:16px;line-height:1.5;padding:10px 14px;background:var(--surface-alt);border-radius:0;border-left:3px solid var(--accent)}
+        .popup-notes{color:var(--muted);font-size:0.9em;margin-bottom:16px;line-height:1.5;padding:10px 14px;background:var(--surface-alt);border-radius:6px;border-left:3px solid var(--accent)}
         .popup-notes strong{color:var(--text)}
-        .popup-parts-count{font-size:0.95em;color:var(--muted);margin-bottom:14px}
-        .popup-video-embed{margin-bottom:16px;display:none}
+        .popup-parts-count{font-size:0.85em;color:var(--muted);margin-bottom:12px}
+        .popup-video-embed{display:none;margin-bottom:16px}
         .popup-video-embed.active{display:block}
-        .video-embed-wrap{position:relative;width:100%;padding-bottom:56.25%;background:#000}
-        .video-embed-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-        .video-embed-close{display:block;margin-top:8px;background:transparent;border:1px solid var(--border);color:var(--text);padding:6px 10px;font-size:0.78em;cursor:pointer;font-family:var(--font)}
+        .video-embed-wrap{position:relative;width:100%;padding-bottom:56.25%;background:#000;border-radius:6px;overflow:hidden}
+        .video-embed-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+        .video-embed-close{display:block;margin-top:8px;background:none;border:1px solid var(--border);color:var(--text);padding:6px 10px;font-size:0.78em;border-radius:4px;cursor:pointer;font-family:var(--font)}
         .video-embed-close:hover{border-color:var(--accent)}
-        .parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;justify-content:center}
+        .parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
         .parts-grid.single{grid-template-columns:minmax(280px,400px);justify-content:center}
-        .parts-grid.double{grid-template-columns:repeat(2,minmax(240px,400px));justify-content:center}
-        .part-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:0;overflow:hidden;text-decoration:none;color:var(--text);transition:border-color 0.2s;display:block;position:relative}
+        .parts-grid.double{grid-template-columns:repeat(2,minmax(220px,380px));justify-content:center}
+        .part-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--text);transition:border-color .15s;display:block;position:relative}
         .part-card:hover{border-color:var(--accent)}
         .part-thumb{width:100%;aspect-ratio:16/9;background:var(--border);overflow:hidden;position:relative}
         .part-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-        .part-info{padding:10px 12px}
-        .part-title{font-size:0.82em;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-        .popup-close-bottom{background:transparent;border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:0;cursor:pointer;font-family:var(--font);font-size:0.88em;width:100%;margin-top:12px;flex-shrink:0;transition:border-color 0.15s,background 0.15s}
+        .part-info{padding:8px 10px}
+        .part-title{font-size:0.8em;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .part-duration{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.8);color:#fff;padding:2px 6px;border-radius:3px;font-size:0.65em;font-weight:600}
+        .part-new-badge{position:absolute;top:6px;left:6px;background:var(--teal);color:#0b1210;padding:2px 6px;border-radius:3px;font-size:0.6em;font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
+        .popup-close-bottom{background:none;border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:6px;cursor:pointer;font-family:var(--font);font-size:0.88em;width:100%;margin-top:12px;flex-shrink:0;transition:border-color .15s,background .15s}
         .popup-close-bottom:hover{border-color:var(--accent);background:var(--accent-soft)}
-        .loading-container{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 0;color:var(--muted)}
-        .loading-spinner{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:vods-spin 0.8s linear infinite;margin-bottom:12px}
-        .loading-text{font-size:0.85em;margin:0}
+        .loading-container{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 0;color:var(--muted)}
+        .loading-spinner{width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:vods-spin .8s linear infinite;margin-bottom:10px}
+        .loading-text{font-size:0.82em;margin:0}
         @keyframes vods-spin{to{transform:rotate(360deg)}}
-        @media(max-width:860px){.container{padding:16px 0 32px}.card-rating{height:10%}.parts-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.parts-grid.single{grid-template-columns:minmax(180px,1fr)}.parts-grid.double{grid-template-columns:repeat(2,1fr)}}
-        @media(max-width:600px){.container{width:100%;padding:12px 4px 24px}.view-toggle-desktop{display:none}.view-toggle-mobile{display:flex}.view-mode-toggle{display:none}.filters-section{flex-direction:column;align-items:stretch}.filter-group select,.filter-group input{width:100%;max-width:none}.search-input{max-width:none!important}.sort-group select{width:100%}.nav-bar{padding:8px 12px}.nav-link{padding:5px 10px;font-size:0.72em}.card-rating{height:11%}.card-rating span{font-size:0.78em;letter-spacing:0}.card-status-new{font-size:0.975em;height:1.5em;padding:0 0.4em}.card-body{height:2.4em;padding:0}.card-title{font-size:0.8em;padding:0 0.32em}.recent-badge{font-size:0.55em!important;padding:1.2% 2.5%!important;top:1.5%!important;left:1.5%!important}.total-duration{font-size:0.5em!important;padding:1% 2%!important;bottom:14%!important;right:1%!important;max-width:95%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.parts-grid{grid-template-columns:1fr}.parts-grid.single{grid-template-columns:1fr}.parts-grid.double{grid-template-columns:1fr}.popup-inner{padding:16px}}
+
+        .footer{text-align:center;color:var(--muted);font-size:0.78em;padding-top:24px;border-top:1px solid var(--border);margin-top:48px}
+        .footer a{color:var(--muted);text-decoration:none}
+        .footer a:hover{color:var(--accent)}
+
+        @media(max-width:700px){
+            :root{--card-width:calc(50% - 9px)}
+            .page-head{padding:28px 16px 18px}
+            .page-head h1{font-size:1.35em}
+            .container{width:100%;padding:0 8px 40px}
+            .filters{gap:6px}
+            .filters input{min-width:0;flex:1}
+            .parts-grid,.parts-grid.single,.parts-grid.double{grid-template-columns:1fr}
+            .popup-inner{padding:16px}
+        }
     </style>
 </head>
 <body>
     <nav class="nav-bar">
         <div class="nav-links"><a href="/" class="nav-link">Home</a><a href="/vods" class="nav-link active">VODs &amp; Ratings</a></div>
     </nav>
+
+    <header class="page-head">
+        <h1>VODs &amp; Playthroughs</h1>
+        <p>Every game I've streamed, with start and finish dates, ratings out of 10, and full VODs.<br>Click a game for more info and to watch.</p>
+    </header>
+
     <main class="container">
-        <div class="header"><h1>VODs &amp; Playthroughs</h1><p class="subtitle">My streaming archive. Every game I've recorded is here with start and finish dates, ratings out of 10, and full VODs.<br>Click any game for more info and to watch.</p></div>
-        <div class="stats-bar" id="statsBar"></div>
-        <div class="filters-section">
-            <div class="filter-group"><label for="statusFilter">Status</label><select id="statusFilter"><option value="all">All</option><option value="Finished">Finished</option><option value="Unfinished">Unfinished</option><option value="Backlog">Backlog</option></select></div>
-            <div class="filter-group"><label for="searchInput">Search</label><input type="text" id="searchInput" class="search-input" placeholder="Filter games..."></div>
-            <div class="sort-group" id="sortGroup"><label for="sortSelect">Sort</label><select id="sortSelect"><optgroup label="Name"><option value="az">Name A-Z</option><option value="za">Name Z-A</option></optgroup><optgroup label="Date Started"><option value="recent-started" selected>Recently Started</option><option value="oldest-started">Oldest Started</option></optgroup><optgroup label="Date Finished"><option value="recent-finished">Recently Finished</option><option value="oldest-finished">Oldest Finished</option></optgroup><optgroup label="Rating"><option value="rating-high">Rating High-Low</option><option value="rating-low">Rating Low-High</option></optgroup><optgroup label="Duration"><option value="duration-long">Longest</option><option value="duration-short">Shortest</option></optgroup></select></div>
-            <button class="view-btn surprise-btn" id="surpriseBtn" type="button">🎲 Surprise Me</button>
-            <div class="view-mode-toggle">
-                <button class="view-mode-btn active" id="viewModeGrid" type="button">Grid</button>
-                <button class="view-mode-btn" id="viewModeList" type="button">List</button>
+        <div class="stats" id="statsBar"></div>
+        <div class="filters">
+            <select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All statuses</option>
+                <option value="Finished">Finished</option>
+                <option value="Unfinished">Unfinished</option>
+                <option value="Backlog">Backlog</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Search games" aria-label="Search games">
+            <div class="sort-group" id="sortGroup">
+                <select id="sortSelect" aria-label="Sort games">
+                    <optgroup label="Name">
+                        <option value="az">Name A-Z</option>
+                        <option value="za">Name Z-A</option>
+                    </optgroup>
+                    <optgroup label="Started">
+                        <option value="recent-started" selected>Recently started</option>
+                        <option value="oldest-started">Oldest started</option>
+                    </optgroup>
+                    <optgroup label="Finished">
+                        <option value="recent-finished">Recently finished</option>
+                        <option value="oldest-finished">Oldest finished</option>
+                    </optgroup>
+                    <optgroup label="Rating">
+                        <option value="rating-high">Highest rated</option>
+                        <option value="rating-low">Lowest rated</option>
+                    </optgroup>
+                    <optgroup label="Runtime">
+                        <option value="duration-long">Longest</option>
+                        <option value="duration-short">Shortest</option>
+                    </optgroup>
+                </select>
             </div>
-            <div class="view-toggle-desktop" id="gridSizeControls">
-                <span class="view-toggle-label">Grid Size</span>
-                <input type="range" class="column-slider" id="columnSlider" min="2" max="12" value="6" oninput="setColumns(this.value)" aria-label="Number of columns">
-                <span class="view-toggle-label" id="columnLabel">6</span>
-            </div>
-            <div class="view-toggle-mobile">
-                <button class="view-btn active" id="viewDefault" onclick="setColumns(2)">Default</button>
-                <button class="view-btn" id="viewCompact" onclick="setColumns(3)">Compact</button>
-            </div>
+            <button class="btn" id="surpriseBtn" type="button">Random</button>
         </div>
         <div class="result-count" id="resultCount" aria-live="polite"></div>
         <div class="games-grid" id="gamesGrid"></div>
         <div class="footer">© 2026 <a href="https://grimcyanide.com">grimcyanide.com</a></div>
     </main>
+
     <div class="popup-overlay" id="popupOverlay">
         <div class="popup-inner" id="popupInner" role="dialog" aria-modal="true"></div>
     </div>
@@ -274,18 +278,13 @@
         var PARTS_API_URL = 'https://grimcyanide-github-io.vercel.app/api/youtube-parts';
         var POSTER_BASE = 'https://data.grimcyanide.com/posters/';
         var VIDEO_CACHE_KEY = 'vodsVideoCache';
-        var COLUMNS_KEY = 'vodsCols';
-        var VIEW_KEY = 'vodsView';
         var VIDEO_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
         var RECENT_WINDOW_DAYS = 30;
-        var MOBILE_BREAKPOINT = 600;
         var DEFAULT_SORT = 'recent-started';
         var GRID_SORTS = ['az', 'za', 'recent-started', 'oldest-started', 'recent-finished', 'oldest-finished', 'rating-high', 'rating-low', 'duration-long', 'duration-short'];
 
         var allGames = [];
         var currentSort = DEFAULT_SORT;
-        var currentColumns = 6;
-        var currentView = 'grid';
         var openGameName = null;
         var videoPartsCache = {};
         var durationCache = {};
@@ -298,16 +297,8 @@
             statusFilter: document.getElementById('statusFilter'),
             searchInput: document.getElementById('searchInput'),
             sortSelect: document.getElementById('sortSelect'),
-            sortGroup: document.getElementById('sortGroup'),
             resultCount: document.getElementById('resultCount'),
             statsBar: document.getElementById('statsBar'),
-            columnSlider: document.getElementById('columnSlider'),
-            columnLabel: document.getElementById('columnLabel'),
-            gridSizeControls: document.getElementById('gridSizeControls'),
-            viewDefaultBtn: document.getElementById('viewDefault'),
-            viewCompactBtn: document.getElementById('viewCompact'),
-            viewModeGrid: document.getElementById('viewModeGrid'),
-            viewModeList: document.getElementById('viewModeList'),
             popupOverlay: document.getElementById('popupOverlay'),
             popupInner: document.getElementById('popupInner'),
             surpriseBtn: document.getElementById('surpriseBtn')
@@ -317,21 +308,10 @@
         var savedStatus = params.get('status');
         var savedSearch = params.get('search');
         if (params.get('sort')) currentSort = params.get('sort');
-        if (params.get('cols')) currentColumns = parseInt(params.get('cols'), 10);
-        if (params.get('view')) currentView = params.get('view');
         openGameName = params.get('game') ? decodeURIComponent(params.get('game')) : null;
 
-        var savedCols = localStorage.getItem(COLUMNS_KEY);
-        if (!params.get('cols') && savedCols) currentColumns = parseInt(savedCols, 10);
-        if (!currentColumns || isNaN(currentColumns)) currentColumns = 6;
-        currentColumns = Math.min(12, Math.max(2, currentColumns));
-
-        var savedView = localStorage.getItem(VIEW_KEY);
-        if (!params.get('view') && savedView) currentView = savedView;
-        if (window.innerWidth <= MOBILE_BREAKPOINT) currentView = 'grid';
-
-        /* If a list-only sort (id/status/notes) is in effect but we're in grid mode, fall back to the default. */
-        if (currentView !== 'list' && GRID_SORTS.indexOf(currentSort) === -1) currentSort = DEFAULT_SORT;
+        /* If a stale list-only sort (id/status/notes) is in the URL, fall back to the default. */
+        if (GRID_SORTS.indexOf(currentSort) === -1) currentSort = DEFAULT_SORT;
 
         function updateURL() {
             var p = new URLSearchParams();
@@ -340,8 +320,6 @@
             var search = dom.searchInput.value.trim();
             if (search) p.set('search', search);
             if (currentSort !== DEFAULT_SORT) p.set('sort', currentSort);
-            if (currentColumns !== 6) p.set('cols', currentColumns);
-            if (currentView !== 'grid') p.set('view', currentView);
             if (openGameName) p.set('game', openGameName);
             var query = p.toString();
             history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
@@ -434,24 +412,6 @@
             return 'rating-low';
         }
 
-        function getNumericId(game) {
-            var p = game.poster;
-            if (!p || p === 'N/A' || p === '0') return Infinity;
-            var n = parseInt(p, 10);
-            return isNaN(n) ? Infinity : n;
-        }
-
-        function getStatusOrder(game) {
-            var s = getDisplayStatus(game);
-            if (s === 'Finished') return 0;
-            if (s === 'Unfinished') return 1;
-            return 2;
-        }
-
-        function getNotesOrder(game) {
-            return (game.notes && game.notes.trim()) ? 0 : 1;
-        }
-
         function computeDurationSeconds(linkUrl) {
             var parts = videoPartsCache[linkUrl];
             if (!parts || parts === 'loading' || !parts.length) return 0;
@@ -509,23 +469,10 @@
             if (!entries) return;
             var seconds = getDurationSeconds(linkUrl);
             entries.forEach(function (entry) {
-                if (entry.durationCell) {
-                    entry.durationCell.textContent = seconds > 0 ? formatSeconds(seconds) : '';
-                    return;
-                }
-                var el = entry.poster.querySelector('.total-duration');
-                if (seconds > 0) {
-                    var text = 'Total Runtime: ' + formatSeconds(seconds);
-                    if (el) {
-                        el.textContent = text;
-                    } else {
-                        el = document.createElement('div');
-                        el.className = 'total-duration';
-                        el.textContent = text;
-                        entry.poster.appendChild(el);
-                    }
-                } else if (el) {
-                    el.remove();
+                if (entry.runtimeEl) {
+                    entry.runtimeEl.textContent = seconds > 0 ? formatSeconds(seconds) : '';
+                    entry.runtimeEl.style.display = seconds > 0 ? '' : 'none';
+                    if (entry.runtimeSep) entry.runtimeSep.style.display = seconds > 0 ? '' : 'none';
                 }
             });
         }
@@ -563,27 +510,6 @@
 
             if (sortKey === 'az') return list.sort(function (a, b) { return a.game.localeCompare(b.game); });
             if (sortKey === 'za') return list.sort(function (a, b) { return b.game.localeCompare(a.game); });
-
-            if (sortKey === 'id-asc') return list.sort(function (a, b) { return getNumericId(a) - getNumericId(b); });
-            if (sortKey === 'id-desc') return list.sort(function (a, b) { return getNumericId(b) - getNumericId(a); });
-
-            if (sortKey === 'status-asc') return list.sort(function (a, b) {
-                var diff = getStatusOrder(a) - getStatusOrder(b);
-                return diff !== 0 ? diff : a.game.localeCompare(b.game);
-            });
-            if (sortKey === 'status-desc') return list.sort(function (a, b) {
-                var diff = getStatusOrder(b) - getStatusOrder(a);
-                return diff !== 0 ? diff : a.game.localeCompare(b.game);
-            });
-
-            if (sortKey === 'notes-asc') return list.sort(function (a, b) {
-                var diff = getNotesOrder(a) - getNotesOrder(b);
-                return diff !== 0 ? diff : a.game.localeCompare(b.game);
-            });
-            if (sortKey === 'notes-desc') return list.sort(function (a, b) {
-                var diff = getNotesOrder(b) - getNotesOrder(a);
-                return diff !== 0 ? diff : a.game.localeCompare(b.game);
-            });
 
             if (sortKey === 'duration-long' || sortKey === 'duration-short') {
                 var withDuration = [], withoutDuration = [];
@@ -646,16 +572,20 @@
             var rated = allGames.filter(function (g) { return g.rating && g.rating > 0; });
             var avgRating = rated.length
                 ? (rated.reduce(function (sum, g) { return sum + (g.rating || 0); }, 0) / rated.length).toFixed(1)
-                : 'N/A';
+                : '—';
 
             dom.statsBar.innerHTML =
-                '<div class="stat-item" data-filter="all"><div class="stat-value">' + total + '</div><div class="stat-label">Total</div></div>' +
-                '<div class="stat-item" data-filter="Finished"><div class="stat-value">' + finished + '</div><div class="stat-label">Finished</div></div>' +
-                '<div class="stat-item" data-filter="Unfinished"><div class="stat-value">' + unfinished + '</div><div class="stat-label">Unfinished</div></div>' +
-                '<div class="stat-item" data-filter="Backlog"><div class="stat-value">' + backlog + '</div><div class="stat-label">Backlog</div></div>' +
-                '<div class="stat-item" data-filter=""><div class="stat-value">' + avgRating + '</div><div class="stat-label">Avg Rating</div></div>';
+                '<button class="stat" data-filter="all"><b>' + total + '</b>games</button>' +
+                '<span class="stat-sep">·</span>' +
+                '<button class="stat" data-filter="Finished"><b>' + finished + '</b>finished</button>' +
+                '<span class="stat-sep">·</span>' +
+                '<button class="stat" data-filter="Unfinished"><b>' + unfinished + '</b>unfinished</button>' +
+                '<span class="stat-sep">·</span>' +
+                '<button class="stat" data-filter="Backlog"><b>' + backlog + '</b>backlog</button>' +
+                '<span class="stat-sep">·</span>' +
+                '<span class="stat static"><b>' + avgRating + '</b>avg rating</span>';
 
-            dom.statsBar.querySelectorAll('.stat-item[data-filter]').forEach(function (el) {
+            dom.statsBar.querySelectorAll('.stat[data-filter]').forEach(function (el) {
                 var filter = el.dataset.filter;
                 if (!filter) return;
                 el.addEventListener('click', function () {
@@ -670,8 +600,8 @@
 
         function updateStatActive() {
             var current = dom.statusFilter.value;
-            dom.statsBar.querySelectorAll('.stat-item[data-filter]').forEach(function (el) {
-                if (el.dataset.filter) el.classList.toggle('active', el.dataset.filter === current);
+            dom.statsBar.querySelectorAll('.stat[data-filter]').forEach(function (el) {
+                el.classList.toggle('active', el.dataset.filter === current);
             });
         }
 
@@ -683,7 +613,7 @@
                 var card = document.createElement('div');
                 card.className = 'game-card skeleton';
                 card.innerHTML = '<div class="card-poster"><div class="skeleton-shimmer"></div></div>' +
-                    '<div class="card-body"><div class="skeleton-line"></div></div>';
+                    '<div class="card-info"><div class="skeleton-line" style="width:72%"></div><div class="skeleton-line" style="width:44%"></div></div>';
                 fragment.appendChild(card);
             }
             dom.grid.innerHTML = '';
@@ -697,50 +627,30 @@
             return div;
         }
 
-        function getCardBadgeElement(game) {
-            var status = getDisplayStatus(game);
-            var el = null;
-            if (status === 'Finished' && isRecent(game.dateFinished)) {
-                el = document.createElement('div');
-                el.className = 'recent-badge';
-                el.textContent = 'Recently Finished';
-            } else if (status === 'Unfinished' && hasNewVideo(game)) {
-                el = document.createElement('div');
-                el.className = 'recent-badge new-video';
-                el.textContent = 'New Video';
-            }
-            return el;
-        }
-
         function createGameCard(game, index, lazyQueue) {
             var status = getDisplayStatus(game);
             var statusClass = status.toLowerCase();
 
             var card = document.createElement('div');
-            card.className = 'game-card ' + statusClass + '-card';
+            card.className = 'game-card';
             card.tabIndex = 0;
             card.setAttribute('role', 'button');
             card.setAttribute('aria-label', 'View details for ' + game.game);
 
-            var body = document.createElement('div');
-            body.className = 'card-body';
-            var title = document.createElement('div');
-            title.className = 'card-title';
-            title.textContent = game.game;
-            body.appendChild(title);
-
             var poster = document.createElement('div');
             poster.className = 'card-poster';
 
-            var badge = getCardBadgeElement(game);
-            if (badge) poster.appendChild(badge);
-
-            var seconds = getDurationSeconds(game.linkUrl);
-            if (seconds > 0) {
-                var durationEl = document.createElement('div');
-                durationEl.className = 'total-duration';
-                durationEl.textContent = 'Total Runtime: ' + formatSeconds(seconds);
-                poster.appendChild(durationEl);
+            if (hasNewVideo(game)) {
+                var tag = document.createElement('span');
+                tag.className = 'tag-new';
+                tag.textContent = 'New';
+                poster.appendChild(tag);
+            }
+            if (status === 'Finished' && isRecent(game.dateFinished)) {
+                var dot = document.createElement('span');
+                dot.className = 'dot-recent';
+                dot.title = 'Finished recently';
+                poster.appendChild(dot);
             }
 
             var posterUrl = getPosterUrl(game.poster);
@@ -764,28 +674,62 @@
                 poster.appendChild(fallback);
             }
 
-            var ratingWrap = document.createElement('div');
-            ratingWrap.className = 'card-rating';
-            var ratingSpan = document.createElement('span');
+            var info = document.createElement('div');
+            info.className = 'card-info';
+
+            var title = document.createElement('div');
+            title.className = 'card-title';
+            title.textContent = game.game;
+            info.appendChild(title);
+
+            var meta = document.createElement('div');
+            meta.className = 'card-meta';
+
+            var rating = document.createElement('span');
             var ratingClass = getRatingClass(game.rating);
-            if (ratingClass) ratingSpan.className = ratingClass;
-            ratingSpan.textContent = getRatingDisplay(game);
-            ratingWrap.appendChild(ratingSpan);
-            poster.appendChild(ratingWrap);
+            rating.className = 'meta-rating' + (ratingClass ? ' ' + ratingClass : '');
+            rating.textContent = getRatingDisplay(game);
+            meta.appendChild(rating);
 
-            var statusFooter = document.createElement('div');
-            statusFooter.className = 'card-status-new ' + statusClass;
-            if (game.notes && game.notes.trim()) {
-                var notesIcon = document.createElement('span');
-                notesIcon.className = 'notes-prefix';
-                notesIcon.textContent = '\u24d8';
-                statusFooter.appendChild(notesIcon);
+            var sep1 = document.createElement('span');
+            sep1.className = 'meta-sep';
+            sep1.textContent = '·';
+            meta.appendChild(sep1);
+
+            var statusEl = document.createElement('span');
+            statusEl.className = 'meta-status ' + statusClass;
+            statusEl.textContent = status;
+            meta.appendChild(statusEl);
+
+            var sep2 = document.createElement('span');
+            sep2.className = 'meta-sep';
+            sep2.textContent = '·';
+            var runtimeEl = document.createElement('span');
+            runtimeEl.className = 'meta-runtime';
+            var secs = getDurationSeconds(game.linkUrl);
+            if (secs > 0) {
+                runtimeEl.textContent = formatSeconds(secs);
+            } else {
+                sep2.style.display = 'none';
+                runtimeEl.style.display = 'none';
             }
-            statusFooter.appendChild(document.createTextNode(status.toUpperCase()));
+            meta.appendChild(sep2);
+            meta.appendChild(runtimeEl);
 
-            card.appendChild(body);
+            if (game.notes && game.notes.trim()) {
+                var sep3 = document.createElement('span');
+                sep3.className = 'meta-sep';
+                sep3.textContent = '·';
+                var noteEl = document.createElement('span');
+                noteEl.className = 'meta-note';
+                noteEl.textContent = 'note';
+                meta.appendChild(sep3);
+                meta.appendChild(noteEl);
+            }
+
+            info.appendChild(meta);
             card.appendChild(poster);
-            card.appendChild(statusFooter);
+            card.appendChild(info);
 
             card.addEventListener('click', function () { openGameByIndex(index); });
             card.addEventListener('keydown', function (e) {
@@ -796,7 +740,12 @@
             });
 
             if (hasValue(game.linkUrl) && game.linkUrl !== 'N/A') {
-                (cardsByLinkUrl[game.linkUrl] = cardsByLinkUrl[game.linkUrl] || []).push({ card: card, poster: poster });
+                (cardsByLinkUrl[game.linkUrl] = cardsByLinkUrl[game.linkUrl] || []).push({
+                    card: card,
+                    poster: poster,
+                    runtimeEl: runtimeEl,
+                    runtimeSep: sep2
+                });
                 var cached = videoPartsCache[game.linkUrl];
                 var needsFetch = !cached || cached === 'loading' || (Array.isArray(cached) && cached.length === 0);
                 if (needsFetch && lazyObserver) {
@@ -806,184 +755,6 @@
             }
 
             return card;
-        }
-
-        var LIST_HEADERS = [
-            { key: 'id', label: 'ID', primary: 'id-asc', secondary: 'id-desc', cls: 'lh-id' },
-            { key: 'title', label: 'Title', primary: 'az', secondary: 'za', cls: 'lh-title' },
-            { key: 'rating', label: 'Rating', primary: 'rating-high', secondary: 'rating-low', cls: 'lh-rating' },
-            { key: 'start', label: 'Start', primary: 'recent-started', secondary: 'oldest-started', cls: 'lh-start' },
-            { key: 'end', label: 'Finish', primary: 'recent-finished', secondary: 'oldest-finished', cls: 'lh-end' },
-            { key: 'status', label: 'Status', primary: 'status-asc', secondary: 'status-desc', cls: 'lh-status' },
-            { key: 'notes', label: 'Notes', primary: 'notes-asc', secondary: 'notes-desc', cls: 'lh-notes' },
-            { key: 'duration', label: 'Runtime', primary: 'duration-long', secondary: 'duration-short', cls: 'lh-duration' }
-        ];
-
-        function getSortColumn(sortKey) {
-            for (var i = 0; i < LIST_HEADERS.length; i++) {
-                if (LIST_HEADERS[i].primary === sortKey || LIST_HEADERS[i].secondary === sortKey) return LIST_HEADERS[i].key;
-            }
-            return null;
-        }
-
-        function getSortDirection(sortKey) {
-            for (var i = 0; i < LIST_HEADERS.length; i++) {
-                if (LIST_HEADERS[i].primary === sortKey) return 'asc';
-                if (LIST_HEADERS[i].secondary === sortKey) return 'desc';
-            }
-            return null;
-        }
-
-        function buildListHeader() {
-            var activeCol = getSortColumn(currentSort);
-            var activeDir = getSortDirection(currentSort);
-            var header = document.createElement('div');
-            header.className = 'list-header';
-            header.innerHTML = '<div class="lh-poster"></div>';
-            LIST_HEADERS.forEach(function (h) {
-                var cell = document.createElement('div');
-                cell.className = h.cls;
-                if (h.key === activeCol) cell.classList.add('active');
-                cell.innerHTML = escapeHtml(h.label) +
-                    (h.key === activeCol ? '<span class="sort-arrow">' + (activeDir === 'asc' ? '\u25b2' : '\u25bc') + '</span>' : '');
-                cell.addEventListener('click', function () {
-                    if (getSortColumn(currentSort) === h.key) {
-                        currentSort = (currentSort === h.primary) ? h.secondary : h.primary;
-                    } else {
-                        currentSort = h.primary;
-                    }
-                    dom.sortSelect.value = currentSort;
-                    renderGames();
-                    updateURL();
-                });
-                header.appendChild(cell);
-            });
-            return header;
-        }
-
-        function createListRow(game, index, lazyQueue) {
-            var status = getDisplayStatus(game);
-            var statusClass = status.toLowerCase();
-
-            var row = document.createElement('div');
-            row.className = 'list-row';
-            row.tabIndex = 0;
-            row.setAttribute('role', 'button');
-            row.setAttribute('aria-label', 'View details for ' + game.game);
-
-            var poster = document.createElement('div');
-            poster.className = 'lr-poster';
-            var posterUrl = getPosterUrl(game.poster);
-            if (posterUrl) {
-                var img = document.createElement('img');
-                img.src = posterUrl;
-                img.alt = '';
-                img.loading = index < 8 ? 'eager' : 'lazy';
-                img.addEventListener('error', function () {
-                    var fb = document.createElement('div');
-                    fb.className = 'poster-fallback';
-                    fb.textContent = game.game.charAt(0);
-                    img.replaceWith(fb);
-                });
-                poster.appendChild(img);
-            } else {
-                var fb = document.createElement('div');
-                fb.className = 'poster-fallback';
-                fb.textContent = game.game.charAt(0);
-                poster.appendChild(fb);
-            }
-            row.appendChild(poster);
-
-            var idCell = document.createElement('div');
-            idCell.className = 'lr-id';
-            idCell.textContent = hasValue(game.poster) && game.poster !== 'N/A' ? game.poster : '\u2014';
-            row.appendChild(idCell);
-
-            var titleCell = document.createElement('div');
-            titleCell.className = 'lr-title';
-            titleCell.textContent = game.game;
-            row.appendChild(titleCell);
-
-            var ratingCell = document.createElement('div');
-            ratingCell.className = 'lr-rating';
-            var ratingClass = getRatingClass(game.rating);
-            if (ratingClass) ratingCell.classList.add(ratingClass);
-            ratingCell.textContent = getRatingDisplay(game);
-            row.appendChild(ratingCell);
-
-            var startCell = document.createElement('div');
-            startCell.className = 'lr-start';
-            startCell.textContent = hasValue(game.dateStarted) ? game.dateStarted : '\u2014';
-            row.appendChild(startCell);
-
-            var endCell = document.createElement('div');
-            endCell.className = 'lr-end';
-            endCell.textContent = hasValue(game.dateFinished) ? game.dateFinished : '\u2014';
-            row.appendChild(endCell);
-
-            var statusCell = document.createElement('div');
-            statusCell.className = 'lr-status ' + statusClass;
-            statusCell.textContent = status.toUpperCase();
-            row.appendChild(statusCell);
-
-            var notesCell = document.createElement('div');
-            var hasNotes = game.notes && game.notes.trim();
-            notesCell.className = 'lr-notes ' + (hasNotes ? 'has-notes' : 'no-notes');
-            notesCell.textContent = hasNotes ? '\u2714' : '\u2716';
-            row.appendChild(notesCell);
-
-            var durationCell = document.createElement('div');
-            durationCell.className = 'lr-duration';
-            var seconds = getDurationSeconds(game.linkUrl);
-            durationCell.textContent = seconds > 0 ? formatSeconds(seconds) : '';
-            row.appendChild(durationCell);
-
-            row.addEventListener('click', function () { openGameByIndex(index); });
-            row.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openGameByIndex(index);
-                }
-            });
-
-            if (hasValue(game.linkUrl) && game.linkUrl !== 'N/A') {
-                (cardsByLinkUrl[game.linkUrl] = cardsByLinkUrl[game.linkUrl] || []).push({ row: row, durationCell: durationCell });
-                var cached = videoPartsCache[game.linkUrl];
-                var needsFetch = !cached || cached === 'loading' || (Array.isArray(cached) && cached.length === 0);
-                if (needsFetch && lazyObserver) {
-                    row.dataset.linkUrl = game.linkUrl;
-                    lazyQueue.push(row);
-                }
-            }
-
-            return row;
-        }
-
-        function applyViewMode() {
-            var isList = currentView === 'list';
-            document.body.classList.toggle('list-mode', isList);
-            dom.grid.className = 'games-grid' + (isList ? ' list-mode' : '');
-            dom.viewModeGrid.classList.toggle('active', !isList);
-            dom.viewModeList.classList.toggle('active', isList);
-            dom.gridSizeControls.style.display = isList ? 'none' : '';
-            dom.sortGroup.style.display = isList ? 'none' : '';
-        }
-
-        function setView(view) {
-            if (window.innerWidth <= MOBILE_BREAKPOINT) return;
-            currentView = view;
-            localStorage.setItem(VIEW_KEY, view);
-            if (view === 'list') {
-                /* Keep the current sort if it maps to a list column; otherwise fall back to the default. */
-                if (getSortColumn(currentSort) === null) currentSort = DEFAULT_SORT;
-            } else {
-                /* Keep the current sort if it's offered in the grid sort dropdown; otherwise fall back. */
-                if (GRID_SORTS.indexOf(currentSort) === -1) currentSort = DEFAULT_SORT;
-            }
-            dom.sortSelect.value = currentSort;
-            applyViewMode();
-            renderGames();
-            updateURL();
         }
 
         function renderGames() {
@@ -1002,11 +773,8 @@
                 return;
             }
 
-            var isList = currentView === 'list';
             var fragment = document.createDocumentFragment();
             var lazyQueue = [];
-
-            if (isList) fragment.appendChild(buildListHeader());
 
             var usesDateGrouping = currentSort.indexOf('started') > -1 || currentSort.indexOf('finished') > -1;
             var usesRatingGrouping = currentSort.indexOf('rating') > -1;
@@ -1043,7 +811,7 @@
                     fragment.appendChild(makeDivider(groupLabel));
                 }
 
-                fragment.appendChild(isList ? createListRow(game, i, lazyQueue) : createGameCard(game, i, lazyQueue));
+                fragment.appendChild(createGameCard(game, i, lazyQueue));
             });
 
             dom.grid.innerHTML = '';
@@ -1101,7 +869,7 @@
                 '<span>Rating: ' + getRatingDisplay(game) + '</span>';
             if (started) metaHtml += '<span>Started: ' + escapeHtml(started) + '</span>';
             if (finished) metaHtml += '<span>Finished: ' + escapeHtml(finished) + '</span>';
-            metaHtml += '<button class="copy-link-btn" id="popupCopyLink" type="button">\ud83d\udd17 Copy Link</button>';
+            metaHtml += '<button class="copy-link-btn" id="popupCopyLink" type="button">Copy link</button>';
 
             dom.popupInner.innerHTML =
                 '<button class="popup-close-top" onclick="window.__vodsClosePopup()" aria-label="Close">\u00d7</button>' +
@@ -1111,9 +879,9 @@
                 notesHtml +
                 '<div class="popup-video-embed" id="popupVideoEmbed">' +
                 '<div class="video-embed-wrap"><iframe id="popupVideoFrame" src="" title="Video player" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' +
-                '<button class="video-embed-close" id="popupVideoClose" type="button">\u2715 Close video</button>' +
+                '<button class="video-embed-close" id="popupVideoClose" type="button">Close video</button>' +
                 '</div>' +
-                '<div class="loading-container"><div class="loading-spinner"></div><p class="loading-text">Loading parts...</p></div>' +
+                '<div class="loading-container"><div class="loading-spinner"></div><p class="loading-text">Loading parts…</p></div>' +
                 '</div>' +
                 '<button class="popup-close-bottom" onclick="window.__vodsClosePopup()">close</button>';
 
@@ -1125,9 +893,8 @@
                     var url = new URL(window.location.href);
                     url.searchParams.set('game', game.game);
                     navigator.clipboard.writeText(url.toString()).then(function () {
-                        var original = copyBtn.textContent;
-                        copyBtn.textContent = 'Copied!';
-                        setTimeout(function () { copyBtn.textContent = original; }, 1500);
+                        copyBtn.textContent = 'Copied';
+                        setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 1500);
                     }).catch(function () {});
                 });
             }
@@ -1173,12 +940,11 @@
         function buildPartsMarkup(parts, linkUrl) {
             if (!parts.length) {
                 return '<a href="' + escapeAttr(linkUrl) + '" target="_blank" rel="noopener" ' +
-                    'style="color:var(--accent);text-decoration:none;font-weight:600;font-size:1.1em">\u25b6 Watch on YouTube</a>';
+                    'style="color:var(--accent);text-decoration:none;font-weight:600;font-size:1em">Watch on YouTube</a>';
             }
 
-            /* Part count comes from the actual playlist, not the spreadsheet. */
             var countHtml = parts.length > 1
-                ? '<div class="popup-parts-count">' + parts.length + ' Parts</div>'
+                ? '<div class="popup-parts-count">' + parts.length + ' parts</div>'
                 : '';
 
             var gridClass = 'parts-grid';
@@ -1186,7 +952,7 @@
             else if (parts.length === 2) gridClass += ' double';
 
             var cardsHtml = parts.map(function (part) {
-                var newBadge = isRecent(part.publishedAt) ? '<div class="part-new-badge">NEW</div>' : '';
+                var newBadge = isRecent(part.publishedAt) ? '<div class="part-new-badge">New</div>' : '';
                 var duration = parseIsoDuration(part.duration);
                 var durationBadge = duration ? '<div class="part-duration">' + duration + '</div>' : '';
                 return '<a href="' + escapeAttr(part.url) + '" target="_blank" rel="noopener" class="part-card">' +
@@ -1217,37 +983,6 @@
             updateURL();
         }
         window.__vodsClosePopup = closePopup;
-
-        function updateCardSizes() {
-            var c = currentColumns;
-            var rating = Math.max(0.65, 1.4 - (c - 2) * 0.09) * 1.2;
-            var title = Math.max(0.75, 1.3 - (c - 2) * 0.07);
-            var statusSize = Math.max(0.65, 1.1 - (c - 2) * 0.055) * 1.5;
-            var badge = Math.max(0.6, 1.15 - (c - 2) * 0.07);
-            document.documentElement.style.setProperty('--rating-font-size', rating + 'em');
-            document.documentElement.style.setProperty('--title-font-size', title + 'em');
-            document.documentElement.style.setProperty('--status-font-size', statusSize + 'em');
-            document.documentElement.style.setProperty('--badge-font-size', badge + 'em');
-        }
-
-        function computeCardWidth(cols) {
-            var isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
-            if (isMobile) return cols === 2 ? 'calc(50% - 8px)' : 'calc(33.333% - 8px)';
-            return Math.max(120, Math.round(1760 / cols)) + 'px';
-        }
-
-        function setColumns(value) {
-            currentColumns = parseInt(value, 10);
-            localStorage.setItem(COLUMNS_KEY, currentColumns);
-            document.documentElement.style.setProperty('--card-width', computeCardWidth(currentColumns));
-            dom.columnLabel.textContent = currentColumns;
-            dom.columnSlider.value = currentColumns;
-            dom.viewDefaultBtn.classList.toggle('active', currentColumns === 2);
-            dom.viewCompactBtn.classList.toggle('active', currentColumns === 3);
-            updateCardSizes();
-            updateURL();
-        }
-        window.setColumns = setColumns;
 
         function restoreFilters() {
             if (savedStatus) {
@@ -1302,30 +1037,20 @@
                     renderStats();
                     restoreFilters();
                     loadCachedVideoData();
-                    applyViewMode();
                     renderGames();
                     injectStructuredData();
                 })
                 .catch(function (err) {
                     console.error('Failed to load VODs data:', err);
                     dom.grid.innerHTML = '<div class="no-results">Couldn\'t load games right now.' +
-                        '<br><button class="view-btn" id="retryLoadBtn" style="margin-top:10px">Retry</button></div>';
+                        '<br><button class="btn" id="retryLoadBtn" style="margin-top:10px">Retry</button></div>';
                     var retryBtn = document.getElementById('retryLoadBtn');
                     if (retryBtn) retryBtn.addEventListener('click', loadGamesData);
                 });
         }
 
-        document.documentElement.style.setProperty('--card-width', computeCardWidth(currentColumns));
-        dom.columnSlider.value = currentColumns;
-        dom.columnLabel.textContent = currentColumns;
-        dom.viewDefaultBtn.classList.toggle('active', currentColumns === 2);
-        dom.viewCompactBtn.classList.toggle('active', currentColumns === 3);
         dom.sortSelect.value = currentSort;
-        updateCardSizes();
-        applyViewMode();
 
-        dom.viewModeGrid.addEventListener('click', function () { setView('grid'); });
-        dom.viewModeList.addEventListener('click', function () { setView('list'); });
         dom.surpriseBtn.addEventListener('click', function () {
             var pool = allGames.filter(function (g) {
                 var s = getDisplayStatus(g);
