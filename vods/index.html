@@ -257,7 +257,7 @@
         <div class="filters-section">
             <div class="filter-group"><label for="statusFilter">Status</label><select id="statusFilter"><option value="all">All</option><option value="Finished">Finished</option><option value="Unfinished">Unfinished</option><option value="Backlog">Backlog</option></select></div>
             <div class="filter-group"><label for="searchInput">Search</label><input type="text" id="searchInput" class="search-input" placeholder="Filter games..."></div>
-            <div class="sort-group" id="sortGroup"><label for="sortSelect">Sort</label><select id="sortSelect"><optgroup label="Name"><option value="az">Name A-Z</option><option value="za">Name Z-A</option></optgroup><optgroup label="Date Started"><option value="recent-started">Recently Started</option><option value="oldest-started">Oldest Started</option></optgroup><optgroup label="Date Finished"><option value="recent-finished">Recently Finished</option><option value="oldest-finished">Oldest Finished</option></optgroup><optgroup label="Rating"><option value="rating-high">Rating High-Low</option><option value="rating-low">Rating Low-High</option></optgroup><optgroup label="Duration"><option value="duration-long">Longest</option><option value="duration-short">Shortest</option></optgroup></select></div>
+            <div class="sort-group" id="sortGroup"><label for="sortSelect">Sort</label><select id="sortSelect"><optgroup label="Name"><option value="az">Name A-Z</option><option value="za">Name Z-A</option></optgroup><optgroup label="Date Started"><option value="recent-started" selected>Recently Started</option><option value="oldest-started">Oldest Started</option></optgroup><optgroup label="Date Finished"><option value="recent-finished">Recently Finished</option><option value="oldest-finished">Oldest Finished</option></optgroup><optgroup label="Rating"><option value="rating-high">Rating High-Low</option><option value="rating-low">Rating Low-High</option></optgroup><optgroup label="Duration"><option value="duration-long">Longest</option><option value="duration-short">Shortest</option></optgroup></select></div>
             <button class="view-btn surprise-btn" id="surpriseBtn" type="button">🎲 Surprise Me</button>
             <div class="view-mode-toggle">
                 <button class="view-mode-btn active" id="viewModeGrid" type="button">Grid</button>
@@ -293,9 +293,11 @@
         var VIDEO_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
         var RECENT_WINDOW_DAYS = 30;
         var MOBILE_BREAKPOINT = 600;
+        var DEFAULT_SORT = 'recent-started';
+        var GRID_SORTS = ['az', 'za', 'recent-started', 'oldest-started', 'recent-finished', 'oldest-finished', 'rating-high', 'rating-low', 'duration-long', 'duration-short'];
 
         var allGames = [];
-        var currentSort = 'recent-started';
+        var currentSort = DEFAULT_SORT;
         var currentColumns = 6;
         var currentView = 'grid';
         var openGameName = null;
@@ -342,13 +344,16 @@
         if (!params.get('view') && savedView) currentView = savedView;
         if (window.innerWidth <= MOBILE_BREAKPOINT) currentView = 'grid';
 
+        /* If a list-only sort (id/status/notes) is in effect but we're in grid mode, fall back to the default. */
+        if (currentView !== 'list' && GRID_SORTS.indexOf(currentSort) === -1) currentSort = DEFAULT_SORT;
+
         function updateURL() {
             var p = new URLSearchParams();
             var status = dom.statusFilter.value;
             if (status !== 'all') p.set('status', status);
             var search = dom.searchInput.value.trim();
             if (search) p.set('search', search);
-            if (currentSort !== 'az') p.set('sort', currentSort);
+            if (currentSort !== DEFAULT_SORT) p.set('sort', currentSort);
             if (currentColumns !== 6) p.set('cols', currentColumns);
             if (currentView !== 'grid') p.set('view', currentView);
             if (openGameName) p.set('game', openGameName);
@@ -983,9 +988,11 @@
             currentView = view;
             localStorage.setItem(VIEW_KEY, view);
             if (view === 'list') {
-                if (getSortColumn(currentSort) === null) currentSort = 'az';
+                /* Keep the current sort if it maps to a list column; otherwise fall back to the default. */
+                if (getSortColumn(currentSort) === null) currentSort = DEFAULT_SORT;
             } else {
-                if (getSortColumn(currentSort) !== null) currentSort = 'az';
+                /* Keep the current sort if it's offered in the grid sort dropdown; otherwise fall back. */
+                if (GRID_SORTS.indexOf(currentSort) === -1) currentSort = DEFAULT_SORT;
             }
             dom.sortSelect.value = currentSort;
             applyViewMode();
@@ -1099,7 +1106,6 @@
             var started = hasValue(game.dateStarted) ? game.dateStarted : null;
             var finished = hasValue(game.dateFinished) ? game.dateFinished : null;
             var hasLink = hasValue(game.linkUrl) && game.linkUrl !== 'N/A';
-            var partsCount = game.parts || 0;
 
             var notesHtml = (game.notes && game.notes.trim())
                 ? '<div class="popup-notes"><strong>Notes:</strong> ' + escapeHtml(game.notes) + '</div>'
@@ -1121,7 +1127,6 @@
                 '<div class="video-embed-wrap"><iframe id="popupVideoFrame" src="" title="Video player" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' +
                 '<button class="video-embed-close" id="popupVideoClose" type="button">\u2715 Close video</button>' +
                 '</div>' +
-                (partsCount > 1 ? '<div class="popup-parts-count">' + partsCount + ' Parts</div>' : '') +
                 '<div class="loading-container"><div class="loading-spinner"></div><p class="loading-text">Loading parts...</p></div>' +
                 '</div>' +
                 '<button class="popup-close-bottom" onclick="window.__vodsClosePopup()">close</button>';
@@ -1184,6 +1189,12 @@
                 return '<a href="' + escapeAttr(linkUrl) + '" target="_blank" rel="noopener" ' +
                     'style="color:var(--accent);text-decoration:none;font-weight:600;font-size:1.1em">\u25b6 Watch on YouTube</a>';
             }
+
+            /* Part count comes from the actual playlist, not the spreadsheet. */
+            var countHtml = parts.length > 1
+                ? '<div class="popup-parts-count">' + parts.length + ' Parts</div>'
+                : '';
+
             var gridClass = 'parts-grid';
             if (parts.length === 1) gridClass += ' single';
             else if (parts.length === 2) gridClass += ' double';
@@ -1199,7 +1210,7 @@
                     '</a>';
             }).join('');
 
-            return '<div class="' + gridClass + '">' + cardsHtml + '</div>';
+            return countHtml + '<div class="' + gridClass + '">' + cardsHtml + '</div>';
         }
 
         function attachPartCardHandlers(container) {
@@ -1323,6 +1334,7 @@
         dom.columnLabel.textContent = currentColumns;
         dom.viewDefaultBtn.classList.toggle('active', currentColumns === 2);
         dom.viewCompactBtn.classList.toggle('active', currentColumns === 3);
+        dom.sortSelect.value = currentSort;
         updateCardSizes();
         applyViewMode();
 
