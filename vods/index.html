@@ -79,72 +79,78 @@
             --blue:#7aa9dd;
             --teal:#54c4b5;
             --amber:#d4a94a;
-            --radius:6px;
+            --radius:8px;
             --font:system-ui,-apple-system,'Segoe UI',sans-serif;
-            --title-font-size:0.85em;
-            --card-width:293px;
+            --card-min:200px;
         }
         *{box-sizing:border-box}
+        [hidden]{display:none !important}
         html{overflow-y:scroll;scrollbar-gutter:stable}
+        html.modal-open{overflow:hidden}
         body{background:var(--bg);color:var(--text);font-family:var(--font);margin:0;min-height:100vh;line-height:1.5;font-size:15px}
         a{color:inherit}
+        button,input,select{font:inherit;color:inherit}
 
+        /* Nav (unchanged) */
         .nav-bar{position:sticky;top:0;z-index:100;background:rgba(15,17,20,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
         .nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
         .nav-link{padding:6px 12px;text-decoration:none;color:var(--muted);font-size:0.85em;font-weight:500;border-radius:6px;transition:color .15s,background .15s}
         .nav-link:hover{color:var(--text)}
         .nav-link.active{color:var(--accent);background:var(--accent-soft)}
 
-        .page-head{max-width:720px;margin:0 auto;padding:40px 24px 24px;text-align:center}
+        .page-head{max-width:720px;margin:0 auto;padding:40px 24px 28px;text-align:center}
         .page-head h1{font-size:1.6em;font-weight:600;margin:0 0 8px;letter-spacing:-0.3px}
         .page-head p{margin:0;color:var(--muted);font-size:0.92em;line-height:1.55}
 
-        .container{width:95%;margin:0 auto;padding:0 0 60px}
+        .container{width:95%;max-width:1600px;margin:0 auto;padding:0 0 60px}
 
-        .stats{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin-bottom:16px;font-size:0.85em;color:var(--muted)}
-        .stat{background:none;border:none;color:var(--muted);font:inherit;cursor:pointer;padding:2px 4px;border-radius:4px;transition:color .15s}
-        .stat b{color:var(--text);font-weight:600;margin-right:2px}
-        .stat:hover b,.stat.active b{color:var(--accent)}
-        .stat.static{cursor:default}
-        .stat.static b{color:var(--text)}
-        .stat-sep{color:var(--border)}
+        /* Toolbar */
+        .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+        .tabs{display:inline-flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+        .tab{background:none;border:0;color:var(--muted);height:28px;padding:0 12px;border-radius:6px;font-size:0.85em;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .15s,background .15s;white-space:nowrap}
+        .tab .count{font-size:0.9em;opacity:0.65;font-variant-numeric:tabular-nums}
+        .tab:hover{color:var(--text)}
+        .tab[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+        .tab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
-        .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:20px}
-        .filters select,.filters input,.filters .btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 10px;font-family:var(--font);font-size:0.85em;outline:none;transition:border-color .15s}
-        .filters select:hover,.filters input:hover,.filters .btn:hover{border-color:var(--accent)}
-        .filters select:focus,.filters input:focus{border-color:var(--accent)}
-        .filters input{min-width:180px}
-        .filters select option,.filters select optgroup{background:var(--surface);color:var(--text)}
-        .filters select optgroup{font-weight:600;color:var(--muted);font-style:normal}
-        .sort-group{display:inline-flex}
-        .btn{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 12px;font:inherit;font-size:0.85em;cursor:pointer;border-radius:6px;transition:border-color .15s}
-        .btn:hover{border-color:var(--accent)}
+        .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+        .ctl{height:36px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:0 12px;font-size:0.85em;outline:none;transition:border-color .15s}
+        .ctl:hover,.ctl:focus{border-color:var(--accent)}
+        input.ctl{width:220px}
+        input.ctl::placeholder{color:var(--muted)}
+        select.ctl{cursor:pointer;padding-right:8px}
+        select.ctl option,select.ctl optgroup{background:var(--surface);color:var(--text)}
+        select.ctl optgroup{font-weight:600;color:var(--muted);font-style:normal}
+        button.ctl{cursor:pointer}
 
-        .result-count{color:var(--muted);font-size:0.8em;text-align:center;margin-bottom:18px}
+        .summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:0.8em;margin-bottom:20px}
 
-        .games-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;align-items:flex-start}
-        .games-grid .game-card{width:var(--card-width);flex-shrink:0}
+        /* Grid */
+        .games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--card-min),1fr));gap:24px 18px;align-items:start}
+        .group-head{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-top:14px;color:var(--muted);font-size:0.78em;font-weight:600;letter-spacing:0.09em;text-transform:uppercase}
+        .group-head:first-child{padding-top:0}
+        .group-head .n{font-weight:500;letter-spacing:0;opacity:0.65}
+        .group-head::after{content:"";flex:1;height:1px;background:var(--border)}
 
-        .game-card{display:flex;flex-direction:column;cursor:pointer}
-        .game-card:hover .card-poster{border-color:var(--accent)}
-        .game-card:focus-visible{outline:none}
+        .game-card{display:flex;flex-direction:column;gap:10px;cursor:pointer;min-width:0;outline:none}
+        .card-poster{position:relative;aspect-ratio:2/3;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .15s,transform .2s,box-shadow .2s}
+        .card-poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+        .game-card:hover .card-poster,.game-card:focus-visible .card-poster{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,0.45)}
+        .game-card:hover .card-poster img{transform:scale(1.03)}
         .game-card:focus-visible .card-poster{outline:2px solid var(--accent);outline-offset:2px}
+        .poster-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.6em;font-weight:600;color:var(--muted);background:var(--surface-alt)}
 
-        .card-poster{position:relative;width:100%;aspect-ratio:2/3;background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:border-color .15s}
-        .card-poster img{width:100%;height:100%;object-fit:cover;display:block}
-        .poster-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4em;font-weight:600;color:var(--muted);background:var(--surface-alt)}
-
+        .poster-rating{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:5px;background:rgba(11,14,17,0.85);backdrop-filter:blur(4px);font-size:0.78em;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text);z-index:2}
+        .rating-high{color:var(--green)}
+        .rating-mid{color:var(--amber)}
+        .rating-low{color:var(--red)}
         .tag-new{position:absolute;top:8px;left:8px;background:var(--teal);color:#0b1210;font-size:0.6em;font-weight:700;letter-spacing:0.6px;padding:2px 6px;border-radius:3px;text-transform:uppercase;z-index:2}
         .dot-recent{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,0,0,0.4);z-index:2}
 
-        .card-info{padding:8px 2px 0;display:flex;flex-direction:column;gap:3px;text-align:center}
-        .card-title{font-size:var(--title-font-size);font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-        .card-meta{font-size:0.75em;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px}
+        .card-info{display:flex;flex-direction:column;gap:2px;padding:0 2px}
+        .card-title{font-size:0.88em;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:0.76em;color:var(--muted)}
         .meta-sep{color:var(--border)}
-        .meta-rating{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text)}
-        .meta-rating.rating-high{color:var(--green)}
-        .meta-rating.rating-mid{color:var(--amber)}
-        .meta-rating.rating-low{color:var(--red)}
         .meta-status.finished{color:var(--green)}
         .meta-status.unfinished{color:var(--red)}
         .meta-status.backlog{color:var(--blue)}
@@ -152,87 +158,119 @@
 
         .skeleton{pointer-events:none}
         .skeleton-shimmer{width:100%;height:100%;background:linear-gradient(90deg,var(--surface),var(--surface-alt),var(--surface));background-size:200% 100%;animation:shimmer 1.4s infinite}
-        .skeleton-line{height:10px;background:var(--surface-alt);border-radius:3px;margin:6px auto}
+        .skeleton-line{height:10px;background:var(--surface-alt);border-radius:3px;margin:4px 2px}
         @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-        .year-divider{flex-basis:100%;text-align:center;color:var(--muted);font-size:0.95em;letter-spacing:0.3px;text-transform:uppercase;padding:20px 0 8px;margin-top:8px;font-weight:500}
-        .year-divider:first-child{margin-top:0}
+        .no-results{grid-column:1/-1;text-align:center;color:var(--muted);padding:56px 16px;font-size:0.92em}
+        .no-results .btn-sm{margin-top:12px}
 
-        .no-results{text-align:center;color:var(--muted);padding:48px 16px;font-size:0.92em;flex-basis:100%}
+        /* Modal */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(5,7,9,0.78);backdrop-filter:blur(3px);z-index:999;align-items:center;justify-content:center;padding:28px 20px}
+        .modal-overlay.active{display:flex}
+        .modal{background:var(--surface);border:1px solid var(--border);border-radius:12px;width:100%;max-width:1100px;max-height:calc(100vh - 56px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.6)}
 
-        .popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:999;justify-content:center;align-items:center;padding:32px 20px}
-        .popup-overlay.active{display:flex}
-        .popup-inner{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:26px 28px 24px;max-width:1200px;width:100%;max-height:calc(100vh - 64px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+        .modal-head{display:flex;align-items:flex-start;gap:18px;padding:22px 24px 18px;border-bottom:1px solid var(--border);flex-shrink:0}
+        .modal-poster{width:84px;flex-shrink:0;aspect-ratio:2/3;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:var(--surface-alt)}
+        .modal-poster img{width:100%;height:100%;object-fit:cover;display:block}
+        .modal-headtext{flex:1;min-width:0}
+        .modal-title{margin:0 0 10px;font-size:1.45em;font-weight:600;letter-spacing:-0.3px;line-height:1.25}
+        .chips{display:flex;flex-wrap:wrap;gap:6px}
+        .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);font-size:0.78em;color:var(--muted);white-space:nowrap}
+        .chip b{color:var(--text);font-weight:600}
+        .chip.finished{color:var(--green);border-color:rgba(103,192,138,0.3);background:rgba(103,192,138,0.08)}
+        .chip.unfinished{color:var(--red);border-color:rgba(224,133,145,0.3);background:rgba(224,133,145,0.08)}
+        .chip.backlog{color:var(--blue);border-color:rgba(122,169,221,0.3);background:rgba(122,169,221,0.08)}
+        .chip.rating-high b{color:var(--green)}
+        .chip.rating-mid b{color:var(--amber)}
+        .chip.rating-low b{color:var(--red)}
 
-        .popup-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px;flex-shrink:0}
-        .popup-title{font-size:1.35em;font-weight:600;margin:0;line-height:1.3;letter-spacing:-0.2px;flex:1;min-width:0}
-        .popup-close-top{background:none;border:none;color:var(--muted);font-size:1.9em;font-weight:600;line-height:1;cursor:pointer;padding:0 6px;border-radius:5px;transition:color .15s,background .15s;flex-shrink:0;margin-top:-3px}
-        .popup-close-top:hover{color:var(--text);background:var(--surface-alt)}
+        .modal-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+        .icon-btn{background:none;border:1px solid transparent;color:var(--muted);height:32px;padding:0 10px;border-radius:6px;font-size:0.82em;cursor:pointer;transition:color .15s,background .15s,border-color .15s}
+        .icon-btn:hover{color:var(--text);background:var(--surface-alt);border-color:var(--border)}
+        .icon-btn.close{font-size:1.6em;line-height:1;padding:0 10px}
+        .icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
-        .popup-scroll{overflow-y:auto;flex:1;min-height:0;padding-right:6px}
-        .popup-scroll::-webkit-scrollbar{width:6px}
-        .popup-scroll::-webkit-scrollbar-track{background:transparent}
-        .popup-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+        .modal-body{overflow-y:auto;flex:1;min-height:0;padding:20px 24px 26px}
+        .modal-body::-webkit-scrollbar,.parts-list::-webkit-scrollbar{width:6px}
+        .modal-body::-webkit-scrollbar-track,.parts-list::-webkit-scrollbar-track{background:transparent}
+        .modal-body::-webkit-scrollbar-thumb,.parts-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 
-        .popup-sub{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px;color:var(--muted);font-size:0.85em;margin-bottom:18px;line-height:1.6}
-        .popup-sub .dot{color:var(--border);user-select:none}
-        .popup-sub .status{font-weight:600}
-        .popup-sub .status.finished{color:var(--green)}
-        .popup-sub .status.unfinished{color:var(--red)}
-        .popup-sub .status.backlog{color:var(--blue)}
-        .popup-sub .rating{color:var(--text);font-weight:600}
-        .popup-sub .rating.rating-high{color:var(--green)}
-        .popup-sub .rating.rating-mid{color:var(--amber)}
-        .popup-sub .rating.rating-low{color:var(--red)}
-        .copy-link-btn{background:none;border:none;color:var(--muted);font:inherit;font-size:1em;cursor:pointer;padding:0;transition:color .15s}
-        .copy-link-btn:hover{color:var(--accent)}
-        .popup-notes{color:var(--muted);font-size:0.9em;line-height:1.6;margin:0 0 22px}
-        .popup-notes strong{color:var(--text);font-weight:600}
-        .popup-parts-head{font-size:0.72em;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin:0 0 12px;font-weight:600}
+        .section-label{font-size:0.72em;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;font-weight:600;margin:0 0 10px}
+        .notes{margin:0 0 22px;padding:2px 0 2px 14px;border-left:2px solid var(--accent)}
+        .notes p{margin:0;color:var(--text);font-size:0.92em;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 
-        .popup-video-embed{display:none;margin-bottom:18px}
-        .popup-video-embed.active{display:block}
-        .video-embed-wrap{position:relative;width:100%;padding-bottom:56.25%;background:#000;border-radius:6px;overflow:hidden}
-        .video-embed-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-        .video-embed-close{display:block;margin-top:8px;background:none;border:1px solid var(--border);color:var(--muted);padding:6px 10px;font-size:0.78em;border-radius:4px;cursor:pointer;font-family:var(--font);transition:border-color .15s,color .15s}
-        .video-embed-close:hover{border-color:var(--accent);color:var(--accent)}
+        .watch{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+        .player-col{display:none;min-width:0}
+        .watch.playing .player-col{display:block}
+        .player{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+        .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+        .now{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-top:12px}
+        .now-title{flex:1 1 240px;min-width:0;font-weight:600;font-size:0.95em;line-height:1.35}
+        .now-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+        .now-count{color:var(--muted);font-size:0.8em;font-variant-numeric:tabular-nums;padding:0 4px}
+        .btn-sm{display:inline-flex;align-items:center;height:30px;padding:0 12px;background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:0.8em;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s}
+        .btn-sm:hover{border-color:var(--accent);color:var(--accent)}
+        .btn-sm:disabled{opacity:0.4;cursor:default;pointer-events:none}
 
-        .parts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-        .parts-grid.single{grid-template-columns:minmax(280px,400px);justify-content:center}
-        .parts-grid.double{grid-template-columns:repeat(2,minmax(220px,380px));justify-content:center}
-        .part-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--text);transition:border-color .15s;display:block;position:relative}
-        .part-card:hover{border-color:var(--accent)}
-        .part-thumb{width:100%;aspect-ratio:16/9;background:var(--border);overflow:hidden;position:relative}
+        .parts-col{min-width:0}
+        .parts-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+        .parts-list.single{grid-template-columns:minmax(300px,420px)}
+        .part{display:flex;gap:12px;padding:8px;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);transition:border-color .15s,background .15s;min-width:0}
+        .part:hover{border-color:var(--accent)}
+        .part:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+        .part.active{border-color:var(--accent);background:var(--accent-soft)}
+        .part-thumb{position:relative;width:128px;flex-shrink:0;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:var(--border)}
         .part-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-        .part-info{padding:8px 10px}
-        .part-title{font-size:0.78em;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-        .part-duration{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.8);color:#fff;padding:2px 6px;border-radius:3px;font-size:0.65em;font-weight:600}
-        .part-new-badge{position:absolute;top:6px;left:6px;background:var(--teal);color:#0b1210;padding:2px 6px;border-radius:3px;font-size:0.6em;font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
+        .part-dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,0.8);color:#fff;padding:1px 5px;border-radius:3px;font-size:0.65em;font-weight:600;font-variant-numeric:tabular-nums}
+        .part-text{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+        .part-num{font-size:0.68em;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;font-weight:600;display:flex;align-items:center;gap:6px}
+        .part.active .part-num::after{content:"Playing";color:var(--accent)}
+        .part-new{background:var(--teal);color:#0b1210;padding:0 5px;border-radius:3px;font-size:0.92em;letter-spacing:0.04em}
+        .part-title{font-size:0.84em;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+        .watch.playing .parts-list{grid-template-columns:minmax(0,1fr);max-height:min(62vh,520px);overflow-y:auto;padding-right:4px}
+        @media(min-width:900px){
+            .watch.playing{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+        }
 
         .loading-container{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 0;color:var(--muted)}
-        .loading-spinner{width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:vods-spin .8s linear infinite;margin-bottom:10px}
+        .loading-spinner{width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:10px}
         .loading-text{font-size:0.82em;margin:0}
-        @keyframes vods-spin{to{transform:rotate(360deg)}}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .inline-msg{color:var(--muted);font-size:0.9em;padding:8px 0}
+        .inline-msg.err{color:var(--red)}
+        .inline-msg button{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+        .inline-msg a{color:var(--accent);font-weight:600;text-decoration:none}
 
         .footer{text-align:center;color:var(--muted);font-size:0.78em;padding-top:24px;border-top:1px solid var(--border);margin-top:48px}
         .footer a{color:var(--muted);text-decoration:none}
         .footer a:hover{color:var(--accent)}
 
         @media(max-width:700px){
-            :root{--card-width:calc(50% - 9px)}
-            .page-head{padding:28px 16px 18px}
+            :root{--card-min:140px}
+            .page-head{padding:28px 16px 20px}
             .page-head h1{font-size:1.35em}
-            .container{width:100%;padding:0 8px 40px}
-
-            .filters{gap:6px}
-            .filters #searchInput{flex:0 0 100%;order:-1;width:100%;min-width:0}
-
-            .popup-overlay{padding:14px 8px}
-            .popup-inner{padding:20px 18px 18px;max-height:calc(100vh - 28px);border-radius:6px}
-            .popup-title{font-size:1.15em}
-            .popup-close-top{font-size:1.7em}
-            .popup-sub{font-size:0.82em}
-            .parts-grid,.parts-grid.single,.parts-grid.double{grid-template-columns:1fr}
+            .container{width:100%;padding:0 12px 40px}
+            .games-grid{gap:20px 12px}
+            .toolbar{flex-direction:column;align-items:stretch}
+            .tabs{display:flex}
+            .tab{flex:1;justify-content:center;padding:0 6px}
+            .controls{display:grid;grid-template-columns:1fr auto;gap:8px}
+            input.ctl{grid-column:1/-1;width:100%}
+            .modal-overlay{padding:10px 8px}
+            .modal{max-height:calc(100vh - 20px)}
+            .modal-head{padding:16px 16px 14px;gap:12px}
+            .modal-poster{width:60px}
+            .modal-title{font-size:1.15em}
+            .modal-body{padding:16px 16px 20px}
+            .parts-list,.parts-list.single{grid-template-columns:minmax(0,1fr)}
+            .part-thumb{width:112px}
+            .watch.playing .parts-list{max-height:none;overflow:visible}
+            #modalCopy{display:none}
+        }
+        @media(prefers-reduced-motion:reduce){
+            *{transition:none !important;animation-duration:0.01ms !important}
+            .game-card:hover .card-poster{transform:none}
         }
     </style>
 </head>
@@ -247,17 +285,16 @@
     </header>
 
     <main class="container">
-        <div class="stats" id="statsBar"></div>
-        <div class="filters">
-            <select id="statusFilter" aria-label="Filter by status">
-                <option value="all">All statuses</option>
-                <option value="Finished">Finished</option>
-                <option value="Unfinished">Unfinished</option>
-                <option value="Backlog">Backlog</option>
-            </select>
-            <input type="text" id="searchInput" placeholder="Search games" aria-label="Search games">
-            <div class="sort-group" id="sortGroup">
-                <select id="sortSelect" aria-label="Sort games">
+        <div class="toolbar">
+            <div class="tabs" id="statusTabs" role="group" aria-label="Filter by status">
+                <button type="button" class="tab" data-status="all" aria-pressed="true">All <span class="count"></span></button>
+                <button type="button" class="tab" data-status="Finished" aria-pressed="false">Finished <span class="count"></span></button>
+                <button type="button" class="tab" data-status="Unfinished" aria-pressed="false">Unfinished <span class="count"></span></button>
+                <button type="button" class="tab" data-status="Backlog" aria-pressed="false">Backlog <span class="count"></span></button>
+            </div>
+            <div class="controls">
+                <input type="search" class="ctl" id="searchInput" placeholder="Search games" aria-label="Search games" autocomplete="off">
+                <select class="ctl" id="sortSelect" aria-label="Sort games">
                     <optgroup label="Name">
                         <option value="az">Name A-Z</option>
                         <option value="za">Name Z-A</option>
@@ -279,17 +316,18 @@
                         <option value="duration-short">Shortest</option>
                     </optgroup>
                 </select>
+                <button type="button" class="ctl" id="surpriseBtn">Random</button>
             </div>
-            <button class="btn" id="surpriseBtn" type="button">Random</button>
         </div>
-        <div class="result-count" id="resultCount" aria-live="polite"></div>
+        <div class="summary"><span id="resultCount" aria-live="polite"></span><span id="avgRating"></span></div>
         <div class="games-grid" id="gamesGrid"></div>
         <div class="footer">© 2026 <a href="https://grimcyanide.com">grimcyanide.com</a></div>
     </main>
 
-    <div class="popup-overlay" id="popupOverlay">
-        <div class="popup-inner" id="popupInner" role="dialog" aria-modal="true"></div>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
     </div>
+
     <script>
     (function () {
         'use strict';
@@ -297,46 +335,59 @@
         var API_URL = 'https://grimcyanide-github-io.vercel.app/api/vods-sheet';
         var PARTS_API_URL = 'https://grimcyanide-github-io.vercel.app/api/youtube-parts';
         var POSTER_BASE = 'https://data.grimcyanide.com/posters/';
-        var VIDEO_CACHE_KEY = 'vodsVideoCache';
-        var VIDEO_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+        var CACHE_KEY = 'vodsPartsCache.v2';
+        var OLD_CACHE_KEY = 'vodsVideoCache';
+        var CACHE_TTL_MS = 24 * 60 * 60 * 1000;
         var RECENT_WINDOW_DAYS = 30;
         var DEFAULT_SORT = 'recent-started';
-        var GRID_SORTS = ['az', 'za', 'recent-started', 'oldest-started', 'recent-finished', 'oldest-finished', 'rating-high', 'rating-low', 'duration-long', 'duration-short'];
+        var SORTS = ['az', 'za', 'recent-started', 'oldest-started', 'recent-finished', 'oldest-finished', 'rating-high', 'rating-low', 'duration-long', 'duration-short'];
+        var STATUSES = ['all', 'Finished', 'Unfinished', 'Backlog'];
 
-        var allGames = [];
-        var currentSort = DEFAULT_SORT;
-        var openGameName = null;
-        var videoPartsCache = {};
-        var durationCache = {};
-        var displayedGames = [];
-        var cardsByLinkUrl = {};
-        var saveCacheTimer = null;
-
+        function $(id) { return document.getElementById(id); }
         var dom = {
-            grid: document.getElementById('gamesGrid'),
-            statusFilter: document.getElementById('statusFilter'),
-            searchInput: document.getElementById('searchInput'),
-            sortSelect: document.getElementById('sortSelect'),
-            resultCount: document.getElementById('resultCount'),
-            statsBar: document.getElementById('statsBar'),
-            popupOverlay: document.getElementById('popupOverlay'),
-            popupInner: document.getElementById('popupInner'),
-            surpriseBtn: document.getElementById('surpriseBtn')
+            grid: $('gamesGrid'),
+            tabs: $('statusTabs'),
+            search: $('searchInput'),
+            sort: $('sortSelect'),
+            count: $('resultCount'),
+            avg: $('avgRating'),
+            overlay: $('modalOverlay'),
+            modal: $('modal'),
+            random: $('surpriseBtn')
         };
 
-        var params = new URLSearchParams(window.location.search);
-        var savedStatus = params.get('status');
-        var savedSearch = params.get('search');
-        if (params.get('sort')) currentSort = params.get('sort');
-        openGameName = params.get('game') ? decodeURIComponent(params.get('game')) : null;
+        var allGames = [];
+        var statusCounts = { all: 0, Finished: 0, Unfinished: 0, Backlog: 0 };
+        var currentStatus = 'all';
+        var currentSort = DEFAULT_SORT;
+        var openGameName = null;
 
-        if (GRID_SORTS.indexOf(currentSort) === -1) currentSort = DEFAULT_SORT;
+        var partsCache = {};   // linkUrl -> { t, parts }
+        var durationSec = {};  // linkUrl -> total seconds
+        var inflight = {};     // linkUrl -> promise
+        var cardRefs = {};     // linkUrl -> [{ runtimeEl, sepEl, poster, newTag }]
+        var saveTimer = null;
+        var durationToken = 0;
+        var lastFocus = null;
+        var current = { game: null, parts: [], playing: -1 };
+        var overlayMouseDown = false;
+
+        /* ---------- URL state ---------- */
+        var params = new URLSearchParams(window.location.search);
+        (function () {
+            var s = (params.get('status') || '').toLowerCase();
+            STATUSES.forEach(function (name) { if (name.toLowerCase() === s) currentStatus = name; });
+            var sort = params.get('sort');
+            if (sort && SORTS.indexOf(sort) > -1) currentSort = sort;
+            dom.search.value = params.get('search') || '';
+            dom.sort.value = currentSort;
+            openGameName = params.get('game') || null;
+        })();
 
         function updateURL() {
             var p = new URLSearchParams();
-            var status = dom.statusFilter.value;
-            if (status !== 'all') p.set('status', status);
-            var search = dom.searchInput.value.trim();
+            if (currentStatus !== 'all') p.set('status', currentStatus);
+            var search = dom.search.value.trim();
             if (search) p.set('search', search);
             if (currentSort !== DEFAULT_SORT) p.set('sort', currentSort);
             if (openGameName) p.set('game', openGameName);
@@ -344,33 +395,25 @@
             history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
         }
 
-        function hasValue(v) {
-            return v !== null && v !== undefined && v.toString().trim().length > 0;
-        }
+        /* ---------- helpers ---------- */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
 
-        function escapeHtml(str) {
-            var div = document.createElement('div');
-            div.textContent = str == null ? '' : String(str);
-            return div.innerHTML;
-        }
-
-        function escapeAttr(str) {
-            return escapeHtml(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
+        function hasValue(v) { return v !== null && v !== undefined && v.toString().trim().length > 0; }
+        function hasLink(g) { return hasValue(g.linkUrl) && g.linkUrl !== 'N/A'; }
 
         function parseDate(value) {
             if (!value) return null;
-            var m = value.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+            var m = String(value).match(/^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/);
             if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
             var d = new Date(value);
             return isNaN(d.getTime()) ? null : d;
         }
-
-        function getYear(value) {
+        function formatDate(value) {
             var d = parseDate(value);
-            return d ? d.getFullYear() : null;
+            return d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : String(value);
         }
-
+        function getYear(value) { var d = parseDate(value); return d ? d.getFullYear() : null; }
         function isRecent(value) {
             var d = parseDate(value);
             if (!d) return false;
@@ -379,278 +422,278 @@
             return d >= cutoff;
         }
 
-        function parseIsoDuration(iso) {
-            if (!iso) return '';
-            var m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
-            if (!m) return '';
-            var h = +(m[1] || 0), min = +(m[2] || 0), s = +(m[3] || 0);
-            if (h > 0) return h + ':' + String(min).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-            return min + ':' + String(s).padStart(2, '0');
-        }
-
-        function isoDurationToSeconds(iso) {
+        function isoToSeconds(iso) {
             var m = iso && iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
             if (!m) return 0;
             return (+(m[1] || 0)) * 3600 + (+(m[2] || 0)) * 60 + (+(m[3] || 0));
         }
-
-        function formatSeconds(totalSeconds) {
+        function formatClock(iso) {
+            var s = isoToSeconds(iso);
+            if (!s) return '';
+            var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+            if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+            return m + ':' + String(sec).padStart(2, '0');
+        }
+        function formatHM(totalSeconds) {
             if (!totalSeconds) return '';
             var h = Math.floor(totalSeconds / 3600);
             var m = Math.floor((totalSeconds % 3600) / 60);
             return h > 0 ? (h + 'h ' + m + 'm') : (m + 'm');
         }
+        function sumSeconds(parts) {
+            var t = 0;
+            parts.forEach(function (p) { t += isoToSeconds(p.duration); });
+            return t;
+        }
 
-        function getPosterUrl(poster) {
+        function posterUrl(poster) {
             if (!poster || poster === '0' || poster === 'N/A') return null;
             return POSTER_BASE + poster + '.jpg';
         }
-
-        function getDisplayStatus(game) {
-            if (game.isFinished === 'Finished') return 'Finished';
-            return hasValue(game.dateStarted) ? 'Unfinished' : 'Backlog';
+        function displayStatus(g) {
+            if (g.isFinished === 'Finished') return 'Finished';
+            return hasValue(g.dateStarted) ? 'Unfinished' : 'Backlog';
         }
-
-        function getRatingDisplay(game) {
-            return game.rating && game.rating > 0 ? (game.rating + '/10') : 'N/A';
-        }
-
-        function getRatingBucket(game) {
-            var r = game.rating || 0;
-            if (r === 0) return 'Unrated';
-            if (r >= 9) return '9-10';
-            if (r >= 7) return '7-8';
-            if (r >= 5) return '5-6';
-            return '1-4';
-        }
-
-        function getRatingClass(rating) {
-            if (!rating || rating <= 0) return '';
-            if (rating >= 7) return 'rating-high';
-            if (rating >= 4) return 'rating-mid';
+        function ratingClass(r) {
+            if (!r || r <= 0) return '';
+            if (r >= 7) return 'rating-high';
+            if (r >= 4) return 'rating-mid';
             return 'rating-low';
         }
-
-        function computeDurationSeconds(linkUrl) {
-            var parts = videoPartsCache[linkUrl];
-            if (!parts || parts === 'loading' || !parts.length) return 0;
-            var total = 0;
-            parts.forEach(function (part) { total += isoDurationToSeconds(part.duration); });
-            return total;
+        function ratingBucket(r) {
+            if (r >= 9) return 'Rated 9\u201310';
+            if (r >= 7) return 'Rated 7\u20138';
+            if (r >= 5) return 'Rated 5\u20136';
+            return 'Rated 1\u20134';
+        }
+        function extractYouTubeId(url) {
+            var m = url && url.match(/(?:youtu\.be\/|[?&]v=|embed\/)([A-Za-z0-9_-]{6,})/);
+            return m ? m[1] : null;
+        }
+        function scrollBehavior() {
+            return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
+        }
+        function isDurationSort(key) { return key === 'duration-long' || key === 'duration-short'; }
+        function getDuration(g) { return hasLink(g) ? (durationSec[g.linkUrl] || 0) : 0; }
+        function hasNewVideo(url) {
+            var c = partsCache[url];
+            return !!c && c.parts.some(function (p) { return p.publishedAt && isRecent(p.publishedAt); });
         }
 
-        function getDurationSeconds(linkUrl) {
-            if (!linkUrl || linkUrl === 'N/A') return 0;
-            if (durationCache[linkUrl] != null) return durationCache[linkUrl];
-            return computeDurationSeconds(linkUrl);
-        }
-
-        function hasNewVideo(game) {
-            if (!hasValue(game.linkUrl) || game.linkUrl === 'N/A') return false;
-            var parts = videoPartsCache[game.linkUrl];
-            if (!parts || parts === 'loading') return false;
-            return parts.some(function (p) { return p.publishedAt && isRecent(p.publishedAt); });
-        }
-
-        function loadCachedVideoData() {
+        /* ---------- parts cache + fetching ---------- */
+        function loadCache() {
+            try { localStorage.removeItem(OLD_CACHE_KEY); } catch (e) {}
             try {
-                var raw = localStorage.getItem(VIDEO_CACHE_KEY);
-                if (raw) {
-                    var cached = JSON.parse(raw);
-                    if (cached.timestamp && (Date.now() - cached.timestamp) < VIDEO_CACHE_TTL_MS) {
-                        videoPartsCache = cached.data || {};
-                        Object.keys(videoPartsCache).forEach(function (linkUrl) {
-                            var parts = videoPartsCache[linkUrl];
-                            if (parts && parts !== 'loading' && parts.length > 0) {
-                                durationCache[linkUrl] = computeDurationSeconds(linkUrl);
-                            }
-                        });
+                var raw = localStorage.getItem(CACHE_KEY);
+                if (!raw) return;
+                var parsed = JSON.parse(raw), now = Date.now();
+                Object.keys(parsed).forEach(function (url) {
+                    var e = parsed[url];
+                    if (e && e.t && (now - e.t) < CACHE_TTL_MS && Array.isArray(e.parts) && e.parts.length) {
+                        partsCache[url] = e;
+                        durationSec[url] = sumSeconds(e.parts);
                     }
-                }
-            } catch (err) {
-                console.warn('Could not read cached video data:', err);
-            }
+                });
+            } catch (err) { /* ignore corrupt cache */ }
         }
-
-        function queueSaveVideoCache() {
-            clearTimeout(saveCacheTimer);
-            saveCacheTimer = setTimeout(function () {
-                try {
-                    localStorage.setItem(VIDEO_CACHE_KEY, JSON.stringify({ data: videoPartsCache, timestamp: Date.now() }));
-                } catch (err) {
-                    console.warn('Could not save video cache:', err);
-                }
+        function queueSaveCache() {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(function () {
+                try { localStorage.setItem(CACHE_KEY, JSON.stringify(partsCache)); } catch (err) { /* quota or private mode */ }
             }, 1500);
         }
 
-        function updateDurationBadgeForLink(linkUrl) {
-            var entries = cardsByLinkUrl[linkUrl];
-            if (!entries) return;
-            var seconds = getDurationSeconds(linkUrl);
-            entries.forEach(function (entry) {
-                if (entry.runtimeEl) {
-                    entry.runtimeEl.textContent = seconds > 0 ? formatSeconds(seconds) : '';
-                    entry.runtimeEl.style.display = seconds > 0 ? '' : 'none';
-                    if (entry.runtimeSep) entry.runtimeSep.style.display = seconds > 0 ? '' : 'none';
-                }
-            });
-        }
-
-        function fetchPartsForLink(linkUrl) {
-            var cached = videoPartsCache[linkUrl];
-            if (cached && cached !== 'loading' && !(Array.isArray(cached) && cached.length === 0)) return;
-            videoPartsCache[linkUrl] = 'loading';
-            fetch(PARTS_API_URL + '?url=' + encodeURIComponent(linkUrl))
-                .then(function (res) { return res.json(); })
-                .then(function (data) { videoPartsCache[linkUrl] = data.parts || []; })
-                .catch(function () { videoPartsCache[linkUrl] = []; })
-                .finally(function () {
-                    var seconds = computeDurationSeconds(linkUrl);
-                    if (seconds > 0) durationCache[linkUrl] = seconds;
-                    updateDurationBadgeForLink(linkUrl);
-                    queueSaveVideoCache();
+        function getParts(url) {
+            if (partsCache[url]) return Promise.resolve(partsCache[url].parts);
+            if (inflight[url]) return inflight[url];
+            var p = fetch(PARTS_API_URL + '?url=' + encodeURIComponent(url))
+                .then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(function (data) {
+                    if (data.error) throw new Error(data.error);
+                    var parts = Array.isArray(data.parts) ? data.parts : [];
+                    if (parts.length) {
+                        partsCache[url] = { t: Date.now(), parts: parts };
+                        durationSec[url] = sumSeconds(parts);
+                        queueSaveCache();
+                        refreshCardsFor(url);
+                    }
+                    return parts;
                 });
+            inflight[url] = p;
+            var cleanup = function () { delete inflight[url]; };
+            p.then(cleanup, cleanup);
+            return p;
         }
 
         var lazyObserver = ('IntersectionObserver' in window)
             ? new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        lazyObserver.unobserve(entry.target);
-                        var linkUrl = entry.target.dataset.linkUrl;
-                        if (linkUrl) fetchPartsForLink(linkUrl);
-                    }
+                    if (!entry.isIntersecting) return;
+                    lazyObserver.unobserve(entry.target);
+                    var url = entry.target.dataset.linkUrl;
+                    if (url) getParts(url).catch(function () {});
                 });
             }, { rootMargin: '400px 0px' })
             : null;
 
-        function sortGames(games, sortKey) {
+        function refreshCardsFor(url) {
+            var refs = cardRefs[url];
+            if (!refs) return;
+            var secs = durationSec[url] || 0;
+            var isNew = hasNewVideo(url);
+            refs.forEach(function (r) {
+                if (secs > 0) {
+                    r.runtimeEl.textContent = formatHM(secs);
+                    r.runtimeEl.hidden = false;
+                    r.sepEl.hidden = false;
+                }
+                if (isNew && !r.newTag) {
+                    var tag = document.createElement('span');
+                    tag.className = 'tag-new';
+                    tag.textContent = 'New';
+                    r.poster.insertBefore(tag, r.poster.firstChild);
+                    r.newTag = tag;
+                }
+            });
+        }
+
+        function missingParts() {
+            var urls = [], seen = {};
+            allGames.forEach(function (g) {
+                if (hasLink(g) && !partsCache[g.linkUrl] && !seen[g.linkUrl]) {
+                    seen[g.linkUrl] = true;
+                    urls.push(g.linkUrl);
+                }
+            });
+            return urls;
+        }
+
+        // Runtime sorting needs every playlist's duration, so load them all (4 at a time).
+        function prepareDurationSort() {
+            var urls = missingParts();
+            if (!urls.length) return;
+            var token = ++durationToken;
+            var i = 0, done = 0;
+            function worker() {
+                if (i >= urls.length) return Promise.resolve();
+                var url = urls[i++];
+                return getParts(url).catch(function () {}).then(function () {
+                    done++;
+                    if (token === durationToken) dom.count.textContent = 'Calculating runtimes\u2026 ' + done + '/' + urls.length;
+                    return worker();
+                });
+            }
+            dom.count.textContent = 'Calculating runtimes\u2026 0/' + urls.length;
+            Promise.all([worker(), worker(), worker(), worker()]).then(function () {
+                if (token === durationToken && isDurationSort(currentSort)) renderGames();
+            });
+        }
+
+        /* ---------- sort + filter ---------- */
+        function sortGames(games, key) {
             var list = games.slice();
 
-            if (sortKey === 'az') return list.sort(function (a, b) { return a.game.localeCompare(b.game); });
-            if (sortKey === 'za') return list.sort(function (a, b) { return b.game.localeCompare(a.game); });
-
-            if (sortKey === 'duration-long' || sortKey === 'duration-short') {
-                var withDuration = [], withoutDuration = [];
-                list.forEach(function (g) {
-                    (getDurationSeconds(g.linkUrl) > 0 ? withDuration : withoutDuration).push(g);
+            if (key === 'az' || key === 'za') {
+                var dir = key === 'az' ? 1 : -1;
+                return list.sort(function (a, b) {
+                    return dir * a.game.localeCompare(b.game, undefined, { numeric: true, sensitivity: 'base' });
                 });
-                withDuration.sort(function (a, b) {
-                    var diff = getDurationSeconds(b.linkUrl) - getDurationSeconds(a.linkUrl);
-                    return sortKey === 'duration-long' ? diff : -diff;
-                });
-                return withDuration.concat(withoutDuration);
             }
 
+            if (isDurationSort(key)) {
+                var withD = [], withoutD = [];
+                list.forEach(function (g) { (getDuration(g) > 0 ? withD : withoutD).push(g); });
+                var d = key === 'duration-long' ? -1 : 1;
+                withD.sort(function (a, b) { return d * (getDuration(a) - getDuration(b)); });
+                return withD.concat(withoutD);
+            }
+
+            var field = key.indexOf('started') > -1 ? 'dateStarted' : (key.indexOf('finished') > -1 ? 'dateFinished' : null);
             var withValue = [], withoutValue = [];
             list.forEach(function (g) {
-                var missing;
-                if (sortKey.indexOf('started') > -1) missing = !g.dateStarted;
-                else if (sortKey.indexOf('finished') > -1) missing = !g.dateFinished;
-                else if (sortKey.indexOf('rating') > -1) missing = !g.rating;
-                else missing = false;
-                (missing ? withoutValue : withValue).push(g);
+                var has = field ? !!parseDate(g[field]) : !!g.rating;
+                (has ? withValue : withoutValue).push(g);
             });
 
-            function byDate(key, dir) {
-                return function (a, b) { return dir * (parseDate(a[key]) - parseDate(b[key])); };
+            if (field) {
+                var dd = key.indexOf('recent') === 0 ? -1 : 1;
+                withValue.sort(function (a, b) { return dd * (parseDate(a[field]) - parseDate(b[field])); });
+            } else if (key === 'rating-high') {
+                withValue.sort(function (a, b) { return b.rating - a.rating; });
+            } else if (key === 'rating-low') {
+                withValue.sort(function (a, b) { return a.rating - b.rating; });
             }
-
-            if (sortKey === 'recent-started') withValue.sort(byDate('dateStarted', -1));
-            else if (sortKey === 'oldest-started') withValue.sort(byDate('dateStarted', 1));
-            else if (sortKey === 'recent-finished') withValue.sort(byDate('dateFinished', -1));
-            else if (sortKey === 'oldest-finished') withValue.sort(byDate('dateFinished', 1));
-            else if (sortKey === 'rating-high') withValue.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); });
-            else if (sortKey === 'rating-low') withValue.sort(function (a, b) { return (a.rating || 0) - (b.rating || 0); });
-
             return withValue.concat(withoutValue);
         }
 
         function filterGames(games, status, search) {
             var result = games;
-            if (status === 'Finished') {
-                result = result.filter(function (g) { return g.isFinished === 'Finished'; });
-            } else if (status === 'Unfinished') {
-                result = result.filter(function (g) { return g.isFinished !== 'Finished' && hasValue(g.dateStarted); });
-            } else if (status === 'Backlog') {
-                result = result.filter(function (g) { return g.isFinished !== 'Finished' && !hasValue(g.dateStarted); });
-            }
-            var query = search.trim().toLowerCase();
-            if (query) result = result.filter(function (g) { return g.game.toLowerCase().indexOf(query) > -1; });
+            if (status !== 'all') result = result.filter(function (g) { return displayStatus(g) === status; });
+            var q = search.trim().toLowerCase();
+            if (q) result = result.filter(function (g) { return g.game.toLowerCase().indexOf(q) > -1; });
             return result;
         }
 
-        function renderStats() {
-            var total = allGames.length, finished = 0, unfinished = 0, backlog = 0;
+        function groupLabelFor(game, key) {
+            if (key.indexOf('started') > -1) {
+                return parseDate(game.dateStarted) ? String(getYear(game.dateStarted)) : 'Not started';
+            }
+            if (key.indexOf('finished') > -1) {
+                return parseDate(game.dateFinished) ? String(getYear(game.dateFinished)) : 'Not finished';
+            }
+            if (key.indexOf('rating') > -1) {
+                return game.rating > 0 ? ratingBucket(game.rating) : 'Unrated';
+            }
+            return null;
+        }
+
+        /* ---------- stats + tabs ---------- */
+        function computeStats() {
+            statusCounts = { all: allGames.length, Finished: 0, Unfinished: 0, Backlog: 0 };
+            var sum = 0, rated = 0;
             allGames.forEach(function (g) {
-                var status = getDisplayStatus(g);
-                if (status === 'Finished') finished++;
-                else if (status === 'Unfinished') unfinished++;
-                else backlog++;
+                statusCounts[displayStatus(g)]++;
+                if (g.rating > 0) { sum += g.rating; rated++; }
             });
-            var rated = allGames.filter(function (g) { return g.rating && g.rating > 0; });
-            var avgRating = rated.length
-                ? (rated.reduce(function (sum, g) { return sum + (g.rating || 0); }, 0) / rated.length).toFixed(1)
-                : '—';
-
-            dom.statsBar.innerHTML =
-                '<button class="stat" data-filter="all"><b>' + total + '</b>games</button>' +
-                '<span class="stat-sep">·</span>' +
-                '<button class="stat" data-filter="Finished"><b>' + finished + '</b>finished</button>' +
-                '<span class="stat-sep">·</span>' +
-                '<button class="stat" data-filter="Unfinished"><b>' + unfinished + '</b>unfinished</button>' +
-                '<span class="stat-sep">·</span>' +
-                '<button class="stat" data-filter="Backlog"><b>' + backlog + '</b>backlog</button>' +
-                '<span class="stat-sep">·</span>' +
-                '<span class="stat static"><b>' + avgRating + '</b>avg rating</span>';
-
-            dom.statsBar.querySelectorAll('.stat[data-filter]').forEach(function (el) {
-                var filter = el.dataset.filter;
-                if (!filter) return;
-                el.addEventListener('click', function () {
-                    dom.statusFilter.value = filter;
-                    renderGames();
-                    updateStatActive();
-                    updateURL();
-                });
-            });
-            updateStatActive();
+            dom.avg.textContent = rated ? ('Average rating ' + (sum / rated).toFixed(1) + ' / 10 across ' + rated + ' rated') : '';
         }
-
-        function updateStatActive() {
-            var current = dom.statusFilter.value;
-            dom.statsBar.querySelectorAll('.stat[data-filter]').forEach(function (el) {
-                el.classList.toggle('active', el.dataset.filter === current);
+        function renderTabs() {
+            dom.tabs.querySelectorAll('.tab').forEach(function (btn) {
+                var s = btn.dataset.status;
+                btn.setAttribute('aria-pressed', s === currentStatus ? 'true' : 'false');
+                var c = btn.querySelector('.count');
+                if (c) c.textContent = allGames.length ? statusCounts[s] : '';
             });
         }
 
-        function renderSkeletons(count) {
-            count = count || 24;
-            dom.grid.className = 'games-grid';
-            var fragment = document.createDocumentFragment();
-            for (var i = 0; i < count; i++) {
+        /* ---------- grid ---------- */
+        function renderSkeletons(n) {
+            var frag = document.createDocumentFragment();
+            for (var i = 0; i < (n || 18); i++) {
                 var card = document.createElement('div');
                 card.className = 'game-card skeleton';
                 card.innerHTML = '<div class="card-poster"><div class="skeleton-shimmer"></div></div>' +
                     '<div class="card-info"><div class="skeleton-line" style="width:72%"></div><div class="skeleton-line" style="width:44%"></div></div>';
-                fragment.appendChild(card);
+                frag.appendChild(card);
             }
             dom.grid.innerHTML = '';
-            dom.grid.appendChild(fragment);
+            dom.grid.appendChild(frag);
         }
 
-        function makeDivider(label) {
-            var div = document.createElement('div');
-            div.className = 'year-divider';
-            div.textContent = label;
-            return div;
+        function makeFallback(game) {
+            var f = document.createElement('div');
+            f.className = 'poster-fallback';
+            f.textContent = game.game.charAt(0);
+            return f;
         }
 
-        function createGameCard(game, index, lazyQueue) {
-            var status = getDisplayStatus(game);
-            var statusClass = status.toLowerCase();
+        function createCard(game, index, lazyCards) {
+            var status = displayStatus(game);
 
-            var card = document.createElement('div');
+            var card = document.createElement('article');
             card.className = 'game-card';
             card.tabIndex = 0;
             card.setAttribute('role', 'button');
@@ -659,11 +702,15 @@
             var poster = document.createElement('div');
             poster.className = 'card-poster';
 
-            if (hasNewVideo(game)) {
+            var url = hasLink(game) ? game.linkUrl : null;
+            var ref = { poster: poster, newTag: null, runtimeEl: null, sepEl: null };
+
+            if (url && hasNewVideo(url)) {
                 var tag = document.createElement('span');
                 tag.className = 'tag-new';
                 tag.textContent = 'New';
                 poster.appendChild(tag);
+                ref.newTag = tag;
             }
             if (status === 'Finished' && isRecent(game.dateFinished)) {
                 var dot = document.createElement('span');
@@ -672,25 +719,25 @@
                 poster.appendChild(dot);
             }
 
-            var posterUrl = getPosterUrl(game.poster);
-            if (posterUrl) {
+            var pUrl = posterUrl(game.poster);
+            if (pUrl) {
                 var img = document.createElement('img');
-                img.src = posterUrl;
+                img.src = pUrl;
                 img.alt = game.game;
-                img.loading = index < 8 ? 'eager' : 'lazy';
+                img.decoding = 'async';
+                img.loading = index < 12 ? 'eager' : 'lazy';
                 if (index === 0) img.setAttribute('fetchpriority', 'high');
-                img.addEventListener('error', function () {
-                    var fallback = document.createElement('div');
-                    fallback.className = 'poster-fallback';
-                    fallback.textContent = game.game.charAt(0);
-                    img.replaceWith(fallback);
-                });
+                img.addEventListener('error', function () { img.replaceWith(makeFallback(game)); });
                 poster.appendChild(img);
             } else {
-                var fallback = document.createElement('div');
-                fallback.className = 'poster-fallback';
-                fallback.textContent = game.game.charAt(0);
-                poster.appendChild(fallback);
+                poster.appendChild(makeFallback(game));
+            }
+
+            if (game.rating > 0) {
+                var badge = document.createElement('span');
+                badge.className = 'poster-rating ' + ratingClass(game.rating);
+                badge.textContent = game.rating + '/10';
+                poster.appendChild(badge);
             }
 
             var info = document.createElement('div');
@@ -704,356 +751,354 @@
             var meta = document.createElement('div');
             meta.className = 'card-meta';
 
-            var rating = document.createElement('span');
-            var ratingClass = getRatingClass(game.rating);
-            rating.className = 'meta-rating' + (ratingClass ? ' ' + ratingClass : '');
-            rating.textContent = getRatingDisplay(game);
-            meta.appendChild(rating);
-
-            var sep1 = document.createElement('span');
-            sep1.className = 'meta-sep';
-            sep1.textContent = '·';
-            meta.appendChild(sep1);
-
             var statusEl = document.createElement('span');
-            statusEl.className = 'meta-status ' + statusClass;
+            statusEl.className = 'meta-status ' + status.toLowerCase();
             statusEl.textContent = status;
             meta.appendChild(statusEl);
 
-            var sep2 = document.createElement('span');
-            sep2.className = 'meta-sep';
-            sep2.textContent = '·';
-            var runtimeEl = document.createElement('span');
-            runtimeEl.className = 'meta-runtime';
-            var secs = getDurationSeconds(game.linkUrl);
+            var sep = document.createElement('span');
+            sep.className = 'meta-sep';
+            sep.textContent = '\u00b7';
+            var runtime = document.createElement('span');
+            runtime.className = 'meta-runtime';
+            var secs = getDuration(game);
             if (secs > 0) {
-                runtimeEl.textContent = formatSeconds(secs);
+                runtime.textContent = formatHM(secs);
             } else {
-                sep2.style.display = 'none';
-                runtimeEl.style.display = 'none';
+                sep.hidden = true;
+                runtime.hidden = true;
             }
-            meta.appendChild(sep2);
-            meta.appendChild(runtimeEl);
+            meta.appendChild(sep);
+            meta.appendChild(runtime);
+            ref.runtimeEl = runtime;
+            ref.sepEl = sep;
 
             if (game.notes && game.notes.trim()) {
-                var sep3 = document.createElement('span');
-                sep3.className = 'meta-sep';
-                sep3.textContent = '·';
-                var noteEl = document.createElement('span');
-                noteEl.className = 'meta-note';
-                noteEl.textContent = 'note';
-                meta.appendChild(sep3);
-                meta.appendChild(noteEl);
+                var sep2 = document.createElement('span');
+                sep2.className = 'meta-sep';
+                sep2.textContent = '\u00b7';
+                var note = document.createElement('span');
+                note.className = 'meta-note';
+                note.textContent = 'note';
+                meta.appendChild(sep2);
+                meta.appendChild(note);
             }
 
             info.appendChild(meta);
             card.appendChild(poster);
             card.appendChild(info);
 
-            card.addEventListener('click', function () { openGameByIndex(index); });
+            card.addEventListener('click', function () { openGame(game); });
             card.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    openGameByIndex(index);
+                    openGame(game);
                 }
             });
 
-            if (hasValue(game.linkUrl) && game.linkUrl !== 'N/A') {
-                (cardsByLinkUrl[game.linkUrl] = cardsByLinkUrl[game.linkUrl] || []).push({
-                    card: card,
-                    poster: poster,
-                    runtimeEl: runtimeEl,
-                    runtimeSep: sep2
-                });
-                var cached = videoPartsCache[game.linkUrl];
-                var needsFetch = !cached || cached === 'loading' || (Array.isArray(cached) && cached.length === 0);
-                if (needsFetch && lazyObserver) {
-                    card.dataset.linkUrl = game.linkUrl;
-                    lazyQueue.push(card);
+            if (url) {
+                (cardRefs[url] = cardRefs[url] || []).push(ref);
+                if (!partsCache[url] && lazyObserver) {
+                    card.dataset.linkUrl = url;
+                    lazyCards.push(card);
                 }
             }
-
             return card;
         }
 
-        function renderGames() {
-            var status = dom.statusFilter.value;
-            var search = dom.searchInput.value;
-            var sorted = sortGames(allGames, currentSort);
-            var filtered = filterGames(sorted, status, search);
+        function makeGroupHead(label, count) {
+            var el = document.createElement('div');
+            el.className = 'group-head';
+            el.innerHTML = '<span>' + esc(label) + '</span><span class="n">' + count + '</span>';
+            return el;
+        }
 
-            updateResultCount(filtered.length);
-            displayedGames = filtered;
-            cardsByLinkUrl = {};
+        function renderGames() {
+            var filtered = filterGames(sortGames(allGames, currentSort), currentStatus, dom.search.value);
+
+            dom.count.textContent = filtered.length === allGames.length
+                ? (allGames.length + ' games')
+                : (filtered.length + ' of ' + allGames.length + ' games');
+
+            cardRefs = {};
             if (lazyObserver) lazyObserver.disconnect();
 
             if (!filtered.length) {
-                dom.grid.innerHTML = '<div class="no-results">No games match.</div>';
+                dom.grid.innerHTML = '<div class="no-results">No games match.' +
+                    '<br><button type="button" class="btn-sm" id="clearFilters">Clear filters</button></div>';
+                var clear = $('clearFilters');
+                if (clear) clear.addEventListener('click', function () {
+                    currentStatus = 'all';
+                    dom.search.value = '';
+                    renderTabs();
+                    renderGames();
+                    updateURL();
+                });
                 return;
             }
 
-            var fragment = document.createDocumentFragment();
-            var lazyQueue = [];
-
-            var usesDateGrouping = currentSort.indexOf('started') > -1 || currentSort.indexOf('finished') > -1;
-            var usesRatingGrouping = currentSort.indexOf('rating') > -1;
-            var lastGroupLabel = null;
-            var unassignedGroupShown = false;
-
-            filtered.forEach(function (game, i) {
-                var groupLabel = null;
-                if (usesDateGrouping) {
-                    var dateValue = currentSort.indexOf('started') > -1 ? game.dateStarted : game.dateFinished;
-                    if (!dateValue) {
-                        if (!unassignedGroupShown) {
-                            fragment.appendChild(makeDivider('Unfinished'));
-                            unassignedGroupShown = true;
-                            lastGroupLabel = null;
-                        }
-                    } else {
-                        groupLabel = getYear(dateValue);
-                    }
-                } else if (usesRatingGrouping) {
-                    if (!game.rating) {
-                        if (!unassignedGroupShown) {
-                            fragment.appendChild(makeDivider('Unrated'));
-                            unassignedGroupShown = true;
-                            lastGroupLabel = null;
-                        }
-                    } else {
-                        groupLabel = getRatingBucket(game);
-                    }
+            // Build consecutive groups so each header can show its count.
+            var grouped = !isDurationSort(currentSort) && currentSort !== 'az' && currentSort !== 'za';
+            var groups = [];
+            filtered.forEach(function (g) {
+                var label = grouped ? groupLabelFor(g, currentSort) : null;
+                var last = groups[groups.length - 1];
+                if (!last || last.label !== label) {
+                    last = { label: label, items: [] };
+                    groups.push(last);
                 }
+                last.items.push(g);
+            });
 
-                if (groupLabel && groupLabel !== lastGroupLabel) {
-                    lastGroupLabel = groupLabel;
-                    fragment.appendChild(makeDivider(groupLabel));
-                }
-
-                fragment.appendChild(createGameCard(game, i, lazyQueue));
+            var frag = document.createDocumentFragment();
+            var lazyCards = [];
+            var index = 0;
+            groups.forEach(function (group) {
+                if (group.label) frag.appendChild(makeGroupHead(group.label, group.items.length));
+                group.items.forEach(function (g) { frag.appendChild(createCard(g, index++, lazyCards)); });
             });
 
             dom.grid.innerHTML = '';
-            dom.grid.appendChild(fragment);
-            lazyQueue.forEach(function (el) { lazyObserver.observe(el); });
-
-            if (openGameName) {
-                var targetIndex = -1;
-                for (var i = 0; i < filtered.length; i++) {
-                    if (filtered[i].game.toLowerCase() === openGameName.toLowerCase()) { targetIndex = i; break; }
-                }
-                if (targetIndex > -1) setTimeout(function () { openGameByIndex(targetIndex); }, 50);
-            }
+            dom.grid.appendChild(frag);
+            lazyCards.forEach(function (el) { lazyObserver.observe(el); });
         }
 
-        function openGameByIndex(index) {
-            var game = displayedGames[index];
-            if (!game) return;
+        /* ---------- modal ---------- */
+        function isModalOpen() { return dom.overlay.classList.contains('active'); }
+
+        function openGame(game) {
+            if (!isModalOpen()) lastFocus = document.activeElement;
             openGameName = game.game;
-            renderPopup(game);
-            updateURL();
-        }
+            current = { game: game, parts: [], playing: -1 };
 
-        function extractYouTubeId(url) {
-            var m = url && url.match(/(?:youtu\.be\/|[?&]v=|embed\/)([A-Za-z0-9_-]{6,})/);
-            return m ? m[1] : null;
-        }
+            var status = displayStatus(game);
+            var rc = ratingClass(game.rating);
+            var pUrl = posterUrl(game.poster);
 
-        function playEmbeddedVideo(videoId) {
-            var embed = dom.popupInner.querySelector('#popupVideoEmbed');
-            var frame = dom.popupInner.querySelector('#popupVideoFrame');
-            if (!embed || !frame) return;
-            frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&rel=0';
-            embed.classList.add('active');
-            embed.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        function stopEmbeddedVideo() {
-            var embed = dom.popupInner.querySelector('#popupVideoEmbed');
-            var frame = dom.popupInner.querySelector('#popupVideoFrame');
-            if (frame) frame.src = '';
-            if (embed) embed.classList.remove('active');
-        }
-
-        function renderPopup(game) {
-            var started = hasValue(game.dateStarted) ? game.dateStarted : null;
-            var finished = hasValue(game.dateFinished) ? game.dateFinished : null;
-            var hasLink = hasValue(game.linkUrl) && game.linkUrl !== 'N/A';
-
-            var status = getDisplayStatus(game);
-            var statusClass = status.toLowerCase();
-            var ratingClass = getRatingClass(game.rating);
-
-            var metaParts = [];
-            metaParts.push('<span class="status ' + statusClass + '">' + status + '</span>');
-            metaParts.push('<span class="dot">·</span>');
-            metaParts.push('<span class="rating' + (ratingClass ? ' ' + ratingClass : '') + '">' + getRatingDisplay(game) + '</span>');
-            if (started) {
-                metaParts.push('<span class="dot">·</span>');
-                metaParts.push('<span>Started ' + escapeHtml(started) + '</span>');
-            }
-            if (finished) {
-                metaParts.push('<span class="dot">·</span>');
-                metaParts.push('<span>Finished ' + escapeHtml(finished) + '</span>');
-            }
-            metaParts.push('<span class="dot">·</span>');
-            metaParts.push('<button class="copy-link-btn" id="popupCopyLink" type="button">Copy link</button>');
+            var chips = '<span class="chip ' + status.toLowerCase() + '">' + status + '</span>';
+            if (game.rating > 0) chips += '<span class="chip ' + rc + '"><b>' + esc(game.rating) + '</b>/10</span>';
+            if (hasValue(game.dateStarted)) chips += '<span class="chip">Started <b>' + esc(formatDate(game.dateStarted)) + '</b></span>';
+            if (hasValue(game.dateFinished)) chips += '<span class="chip">Finished <b>' + esc(formatDate(game.dateFinished)) + '</b></span>';
 
             var notesHtml = (game.notes && game.notes.trim())
-                ? '<div class="popup-notes"><strong>Notes:</strong> ' + escapeHtml(game.notes) + '</div>'
+                ? '<div class="notes"><div class="section-label">Notes</div><p>' + esc(game.notes) + '</p></div>'
                 : '';
 
-            dom.popupInner.innerHTML =
-                '<div class="popup-header">' +
-                '<h2 class="popup-title" id="popupTitle">' + escapeHtml(game.game) + '</h2>' +
-                '<button class="popup-close-top" onclick="window.__vodsClosePopup()" aria-label="Close">\u00d7</button>' +
+            dom.modal.innerHTML =
+                '<div class="modal-head">' +
+                    (pUrl ? '<div class="modal-poster"><img src="' + esc(pUrl) + '" alt=""></div>' : '') +
+                    '<div class="modal-headtext">' +
+                        '<h2 class="modal-title" id="modalTitle">' + esc(game.game) + '</h2>' +
+                        '<div class="chips" id="modalChips">' + chips + '</div>' +
+                    '</div>' +
+                    '<div class="modal-actions">' +
+                        '<button type="button" class="icon-btn" id="modalCopy">Copy link</button>' +
+                        '<button type="button" class="icon-btn close" id="modalClose" aria-label="Close">\u00d7</button>' +
+                    '</div>' +
                 '</div>' +
-                '<div class="popup-scroll">' +
-                '<div class="popup-sub">' + metaParts.join('') + '</div>' +
-                notesHtml +
-                '<div class="popup-video-embed" id="popupVideoEmbed">' +
-                '<div class="video-embed-wrap"><iframe id="popupVideoFrame" src="" title="Video player" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' +
-                '<button class="video-embed-close" id="popupVideoClose" type="button">Close video</button>' +
-                '</div>' +
-                '<div class="loading-container"><div class="loading-spinner"></div><p class="loading-text">Loading parts…</p></div>' +
+                '<div class="modal-body" id="modalBody">' +
+                    notesHtml +
+                    '<div class="watch" id="watch">' +
+                        '<div class="player-col" id="playerCol">' +
+                            '<div class="player"><iframe id="playerFrame" src="" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+                            '<div class="now">' +
+                                '<div class="now-title" id="nowTitle"></div>' +
+                                '<div class="now-actions">' +
+                                    '<button type="button" class="btn-sm" id="prevPart">\u2190 Prev</button>' +
+                                    '<span class="now-count" id="nowCount"></span>' +
+                                    '<button type="button" class="btn-sm" id="nextPart">Next \u2192</button>' +
+                                    '<a class="btn-sm" id="ytLink" href="#" target="_blank" rel="noopener">YouTube \u2197</a>' +
+                                    '<button type="button" class="btn-sm" id="closePlayer">Close video</button>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="parts-col" id="partsCol">' +
+                            '<div class="loading-container"><div class="loading-spinner"></div><p class="loading-text">Loading parts\u2026</p></div>' +
+                        '</div>' +
+                    '</div>' +
                 '</div>';
 
-            dom.popupInner.setAttribute('aria-labelledby', 'popupTitle');
-            dom.popupOverlay.classList.add('active');
+            dom.modal.setAttribute('aria-labelledby', 'modalTitle');
+            dom.overlay.classList.add('active');
+            document.documentElement.classList.add('modal-open');
 
-            var copyBtn = dom.popupInner.querySelector('#popupCopyLink');
-            if (copyBtn) {
-                copyBtn.addEventListener('click', function () {
-                    var url = new URL(window.location.href);
-                    url.searchParams.set('game', game.game);
-                    navigator.clipboard.writeText(url.toString()).then(function () {
-                        copyBtn.textContent = 'Copied';
-                        setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 1500);
-                    }).catch(function () {});
-                });
-            }
+            var posterImg = dom.modal.querySelector('.modal-poster img');
+            if (posterImg) posterImg.addEventListener('error', function () { posterImg.parentNode.remove(); });
 
-            var videoCloseBtn = dom.popupInner.querySelector('#popupVideoClose');
-            if (videoCloseBtn) videoCloseBtn.addEventListener('click', stopEmbeddedVideo);
+            var copyBtn = $('modalCopy');
+            copyBtn.addEventListener('click', function () {
+                var u = new URL(window.location.href);
+                u.search = '';
+                u.searchParams.set('game', game.game);
+                var done = function (msg) {
+                    copyBtn.textContent = msg;
+                    setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 1500);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(u.toString()).then(function () { done('Copied'); }, function () { done('Copy failed'); });
+                } else {
+                    done('Copy failed');
+                }
+            });
+            $('modalClose').addEventListener('click', closeModal);
+            $('closePlayer').addEventListener('click', stopPlayer);
+            $('prevPart').addEventListener('click', function () { playPart(current.playing - 1, true); });
+            $('nextPart').addEventListener('click', function () { playPart(current.playing + 1, true); });
 
-            if (!hasLink) {
-                var loadingEl = dom.popupInner.querySelector('.loading-container');
-                if (loadingEl) loadingEl.outerHTML = '<span style="color:var(--red);font-style:italic">No link available</span>';
+            $('modalClose').focus();
+            updateURL();
+
+            if (!hasLink(game)) {
+                $('partsCol').innerHTML = '<div class="inline-msg err">No link available</div>';
                 return;
             }
-
-            fetchAndRenderParts(game);
+            loadPartsInto(game);
         }
 
-        function fetchAndRenderParts(game) {
-            fetch(PARTS_API_URL + '?url=' + encodeURIComponent(game.linkUrl))
-                .then(function (res) { return res.json(); })
-                .then(function (data) {
-                    var target = dom.popupInner.querySelector('.loading-container');
-                    if (!target) return;
-                    var parts = data.parts || [];
-                    target.outerHTML = buildPartsMarkup(parts, game.linkUrl);
-                    var container = dom.popupInner.querySelector('.parts-grid') || dom.popupInner;
-                    attachPartCardHandlers(container);
-                })
-                .catch(function () {
-                    var target = dom.popupInner.querySelector('.loading-container');
-                    if (!target) return;
-                    target.outerHTML = '<span style="color:var(--red);font-style:italic">' +
-                        'Failed to load parts. <a href="#" class="vods-retry-parts" style="color:var(--accent)">Retry</a></span>';
-                    var retryLink = dom.popupInner.querySelector('.vods-retry-parts');
-                    if (retryLink) {
-                        retryLink.addEventListener('click', function (e) {
-                            e.preventDefault();
-                            renderPopup(game);
-                        });
-                    }
-                });
-        }
-
-        function buildPartsMarkup(parts, linkUrl) {
-            if (!parts.length) {
-                return '<a href="' + escapeAttr(linkUrl) + '" target="_blank" rel="noopener" ' +
-                    'style="color:var(--accent);text-decoration:none;font-weight:600;font-size:1em">Watch on YouTube →</a>';
-            }
-
-            var countHtml = parts.length > 1
-                ? '<div class="popup-parts-head">' + parts.length + ' parts</div>'
-                : '';
-
-            var gridClass = 'parts-grid';
-            if (parts.length === 1) gridClass += ' single';
-            else if (parts.length === 2) gridClass += ' double';
-
-            var cardsHtml = parts.map(function (part) {
-                var newBadge = isRecent(part.publishedAt) ? '<div class="part-new-badge">New</div>' : '';
-                var duration = parseIsoDuration(part.duration);
-                var durationBadge = duration ? '<div class="part-duration">' + duration + '</div>' : '';
-                return '<a href="' + escapeAttr(part.url) + '" target="_blank" rel="noopener" class="part-card">' +
-                    newBadge +
-                    '<div class="part-thumb"><img src="' + escapeAttr(part.thumbnail) + '" alt="' + escapeAttr(part.title) + '" loading="lazy">' + durationBadge + '</div>' +
-                    '<div class="part-info"><div class="part-title">' + escapeHtml(part.title) + '</div></div>' +
-                    '</a>';
-            }).join('');
-
-            return countHtml + '<div class="' + gridClass + '">' + cardsHtml + '</div>';
-        }
-
-        function attachPartCardHandlers(container) {
-            container.querySelectorAll('.part-card').forEach(function (a) {
-                var videoId = extractYouTubeId(a.getAttribute('href'));
-                if (!videoId) return;
-                a.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    playEmbeddedVideo(videoId);
-                });
+        function loadPartsInto(game) {
+            var col = $('partsCol');
+            if (col) col.innerHTML = '<div class="loading-container"><div class="loading-spinner"></div><p class="loading-text">Loading parts\u2026</p></div>';
+            getParts(game.linkUrl).then(function (parts) {
+                if (current.game !== game) return;
+                current.parts = parts;
+                renderParts(parts, game.linkUrl);
+            }).catch(function () {
+                if (current.game !== game) return;
+                var c = $('partsCol');
+                if (!c) return;
+                c.innerHTML = '<div class="inline-msg err">Failed to load parts. <button type="button" id="retryParts">Retry</button></div>';
+                $('retryParts').addEventListener('click', function () { loadPartsInto(game); });
             });
         }
 
-        function closePopup() {
-            stopEmbeddedVideo();
-            dom.popupOverlay.classList.remove('active');
+        function renderParts(parts, linkUrl) {
+            var col = $('partsCol');
+            if (!col) return;
+            if (!parts.length) {
+                col.innerHTML = '<div class="inline-msg"><a href="' + esc(linkUrl) + '" target="_blank" rel="noopener">Watch on YouTube \u2192</a></div>';
+                return;
+            }
+
+            var total = sumSeconds(parts);
+            var chipsEl = $('modalChips');
+            if (chipsEl) {
+                var extra = '';
+                if (parts.length > 1) extra += '<span class="chip"><b>' + parts.length + '</b> parts</span>';
+                if (total) extra += '<span class="chip"><b>' + esc(formatHM(total)) + '</b></span>';
+                chipsEl.insertAdjacentHTML('beforeend', extra);
+            }
+
+            var label = (parts.length > 1 ? 'Parts' : 'Video');
+            var items = parts.map(function (part, i) {
+                var dur = formatClock(part.duration);
+                var isNew = part.publishedAt && isRecent(part.publishedAt);
+                return '<a class="part" href="' + esc(part.url) + '" target="_blank" rel="noopener" data-index="' + i + '">' +
+                    '<div class="part-thumb">' +
+                        (part.thumbnail ? '<img src="' + esc(part.thumbnail) + '" alt="" loading="lazy">' : '') +
+                        (dur ? '<span class="part-dur">' + dur + '</span>' : '') +
+                    '</div>' +
+                    '<div class="part-text">' +
+                        '<div class="part-num">' + (parts.length > 1 ? 'Part ' + (i + 1) : 'Watch') + (isNew ? '<span class="part-new">New</span>' : '') + '</div>' +
+                        '<div class="part-title">' + esc(part.title) + '</div>' +
+                    '</div>' +
+                '</a>';
+            }).join('');
+
+            col.innerHTML =
+                '<div class="section-label">' + label + (parts.length > 1 ? ' \u00b7 ' + parts.length : '') + '</div>' +
+                '<div class="parts-list' + (parts.length === 1 ? ' single' : '') + '" id="partsList">' + items + '</div>';
+
+            $('partsList').addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                var a = e.target.closest('.part');
+                if (!a) return;
+                e.preventDefault();
+                playPart(+a.dataset.index, false);
+            });
+        }
+
+        function playPart(i, fromStepper) {
+            var part = current.parts[i];
+            if (!part) return;
+            var id = part.videoId || extractYouTubeId(part.url);
+            if (!id) return;
+            current.playing = i;
+
+            var frame = $('playerFrame');
+            frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+            $('watch').classList.add('playing');
+
+            $('nowTitle').textContent = part.title || '';
+            $('ytLink').href = part.url;
+            var multi = current.parts.length > 1;
+            $('prevPart').hidden = !multi;
+            $('nextPart').hidden = !multi;
+            $('nowCount').hidden = !multi;
+            $('nowCount').textContent = (i + 1) + ' / ' + current.parts.length;
+            $('prevPart').disabled = i <= 0;
+            $('nextPart').disabled = i >= current.parts.length - 1;
+
+            var activeEl = null;
+            $('partsList').querySelectorAll('.part').forEach(function (el, idx) {
+                var on = idx === i;
+                el.classList.toggle('active', on);
+                if (on) { el.setAttribute('aria-current', 'true'); activeEl = el; }
+                else el.removeAttribute('aria-current');
+            });
+
+            if (fromStepper && activeEl) {
+                activeEl.scrollIntoView({ block: 'nearest', behavior: scrollBehavior() });
+            } else {
+                $('playerCol').scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+            }
+        }
+
+        function stopPlayer() {
+            var frame = $('playerFrame');
+            if (frame) frame.src = '';
+            var watch = $('watch');
+            if (watch) watch.classList.remove('playing');
+            current.playing = -1;
+            var list = $('partsList');
+            if (list) list.querySelectorAll('.part.active').forEach(function (el) {
+                el.classList.remove('active');
+                el.removeAttribute('aria-current');
+            });
+        }
+
+        function closeModal() {
+            if (!isModalOpen()) return;
+            stopPlayer();
+            dom.overlay.classList.remove('active');
+            document.documentElement.classList.remove('modal-open');
+            dom.modal.innerHTML = '';
+            current = { game: null, parts: [], playing: -1 };
             openGameName = null;
             updateURL();
-        }
-        window.__vodsClosePopup = closePopup;
-
-        function restoreFilters() {
-            if (savedStatus) {
-                dom.statusFilter.value = savedStatus;
-                updateStatActive();
-            }
-            if (savedSearch) dom.searchInput.value = savedSearch;
-            dom.sortSelect.value = currentSort;
-            updateURL();
+            if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
 
-        function updateResultCount(count) {
-            if (!allGames.length) return;
-            dom.resultCount.textContent = count !== undefined
-                ? (count + ' of ' + allGames.length + ' games')
-                : (allGames.length + ' games');
-        }
-
+        /* ---------- structured data ---------- */
         function injectStructuredData() {
-            var items = allGames.filter(function (g) { return hasValue(g.linkUrl) && g.linkUrl !== 'N/A'; })
-                .map(function (g, i) { return { '@type': 'ListItem', position: i + 1, name: g.game, url: g.linkUrl }; });
+            var items = allGames.filter(hasLink).map(function (g, i) {
+                return { '@type': 'ListItem', position: i + 1, name: g.game, url: g.linkUrl };
+            });
             if (!items.length) return;
-            var data = {
-                '@context': 'https://schema.org',
-                '@type': 'ItemList',
-                name: 'GRIM_CYANIDE VODs & Playthroughs',
-                itemListElement: items
-            };
-            var existing = document.getElementById('vods-jsonld');
+            var existing = $('vods-jsonld');
             if (existing) existing.remove();
             var script = document.createElement('script');
             script.type = 'application/ld+json';
             script.id = 'vods-jsonld';
-            script.textContent = JSON.stringify(data);
+            script.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                name: 'GRIM_CYANIDE VODs & Playthroughs',
+                itemListElement: items
+            });
             document.head.appendChild(script);
         }
 
+        /* ---------- load ---------- */
         function loadGamesData() {
             renderSkeletons();
             fetch(API_URL + '?t=' + Date.now())
@@ -1068,56 +1113,92 @@
                         return;
                     }
                     allGames = data.games;
-                    renderStats();
-                    restoreFilters();
-                    loadCachedVideoData();
+                    computeStats();
+                    renderTabs();
                     renderGames();
                     injectStructuredData();
+                    if (isDurationSort(currentSort)) prepareDurationSort();
+
+                    // Deep link (?game=...) opens once, straight from the full list.
+                    if (openGameName) {
+                        var wanted = openGameName.toLowerCase();
+                        var match = allGames.filter(function (g) { return g.game.toLowerCase() === wanted; })[0];
+                        if (match) openGame(match);
+                        else { openGameName = null; updateURL(); }
+                    }
                 })
                 .catch(function (err) {
                     console.error('Failed to load VODs data:', err);
                     dom.grid.innerHTML = '<div class="no-results">Couldn\'t load games right now.' +
-                        '<br><button class="btn" id="retryLoadBtn" style="margin-top:10px">Retry</button></div>';
-                    var retryBtn = document.getElementById('retryLoadBtn');
-                    if (retryBtn) retryBtn.addEventListener('click', loadGamesData);
+                        '<br><button type="button" class="btn-sm" id="retryLoadBtn">Retry</button></div>';
+                    var retry = $('retryLoadBtn');
+                    if (retry) retry.addEventListener('click', loadGamesData);
                 });
         }
 
-        dom.sortSelect.value = currentSort;
+        /* ---------- events ---------- */
+        dom.tabs.addEventListener('click', function (e) {
+            var btn = e.target.closest('.tab');
+            if (!btn) return;
+            currentStatus = btn.dataset.status;
+            renderTabs();
+            renderGames();
+            updateURL();
+        });
 
-        dom.surpriseBtn.addEventListener('click', function () {
+        dom.sort.addEventListener('change', function () {
+            currentSort = dom.sort.value;
+            renderGames();
+            updateURL();
+            if (isDurationSort(currentSort)) prepareDurationSort();
+        });
+
+        var searchDebounce;
+        dom.search.addEventListener('input', function () {
+            clearTimeout(searchDebounce);
+            searchDebounce = setTimeout(function () { renderGames(); updateURL(); }, 250);
+        });
+
+        dom.random.addEventListener('click', function () {
             var pool = allGames.filter(function (g) {
-                var s = getDisplayStatus(g);
+                var s = displayStatus(g);
                 return s === 'Finished' || s === 'Unfinished';
             });
             if (!pool.length) return;
-            var randomGame = pool[Math.floor(Math.random() * pool.length)];
-            openGameName = randomGame.game;
-            renderPopup(randomGame);
-            updateURL();
-        });
-        dom.popupOverlay.addEventListener('click', function (e) {
-            if (e.target === dom.popupOverlay) closePopup();
-        });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') closePopup();
-        });
-        dom.statusFilter.addEventListener('change', function () {
-            renderGames();
-            updateStatActive();
-            updateURL();
-        });
-        dom.sortSelect.addEventListener('change', function () {
-            currentSort = dom.sortSelect.value;
-            renderGames();
-            updateURL();
-        });
-        var searchDebounce;
-        dom.searchInput.addEventListener('input', function () {
-            clearTimeout(searchDebounce);
-            searchDebounce = setTimeout(function () { renderGames(); updateURL(); }, 400);
+            openGame(pool[Math.floor(Math.random() * pool.length)]);
         });
 
+        dom.overlay.addEventListener('mousedown', function (e) { overlayMouseDown = (e.target === dom.overlay); });
+        dom.overlay.addEventListener('click', function (e) {
+            if (e.target === dom.overlay && overlayMouseDown) closeModal();
+            overlayMouseDown = false;
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (isModalOpen()) {
+                if (e.key === 'Escape') { closeModal(); return; }
+                if (e.key === 'Tab') {
+                    var focusable = Array.prototype.slice.call(
+                        dom.modal.querySelectorAll('a[href],button:not([disabled]):not([hidden])')
+                    ).filter(function (el) { return el.offsetParent !== null; });
+                    if (!focusable.length) return;
+                    var first = focusable[0], last = focusable[focusable.length - 1];
+                    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                }
+                return;
+            }
+            if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+                var tag = (document.activeElement && document.activeElement.tagName) || '';
+                if (tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
+                    e.preventDefault();
+                    dom.search.focus();
+                }
+            }
+        });
+
+        loadCache();
+        renderTabs();
         loadGamesData();
     })();
     </script>
