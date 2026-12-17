@@ -91,7 +91,6 @@
         a{color:inherit}
         button,input,select{font:inherit;color:inherit}
 
-        /* Nav (unchanged) */
         .nav-bar{position:sticky;top:0;z-index:100;background:rgba(15,17,20,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
         .nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
         .nav-link{padding:6px 12px;text-decoration:none;color:var(--muted);font-size:0.85em;font-weight:500;border-radius:6px;transition:color .15s,background .15s}
@@ -104,7 +103,6 @@
 
         .container{width:95%;max-width:1600px;margin:0 auto;padding:0 0 60px}
 
-        /* Toolbar */
         .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
         .tabs{display:inline-flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
         .tab{background:none;border:0;color:var(--muted);height:28px;padding:0 12px;border-radius:6px;font-size:0.85em;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .15s,background .15s;white-space:nowrap}
@@ -125,7 +123,6 @@
 
         .summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:0.8em;margin-bottom:20px}
 
-        /* Grid */
         .games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--card-min),1fr));gap:24px 18px;align-items:start}
         .group-head{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-top:14px;color:var(--muted);font-size:0.78em;font-weight:600;letter-spacing:0.09em;text-transform:uppercase}
         .group-head:first-child{padding-top:0}
@@ -164,7 +161,6 @@
         .no-results{grid-column:1/-1;text-align:center;color:var(--muted);padding:56px 16px;font-size:0.92em}
         .no-results .btn-sm{margin-top:12px}
 
-        /* Modal */
         .modal-overlay{display:none;position:fixed;inset:0;background:rgba(5,7,9,0.78);backdrop-filter:blur(3px);z-index:999;align-items:center;justify-content:center;padding:28px 20px}
         .modal-overlay.active{display:flex}
         .modal{background:var(--surface);border:1px solid var(--border);border-radius:12px;width:100%;max-width:1100px;max-height:calc(100vh - 56px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.6)}
@@ -362,17 +358,16 @@
         var currentSort = DEFAULT_SORT;
         var openGameName = null;
 
-        var partsCache = {};   // linkUrl -> { t, parts }
-        var durationSec = {};  // linkUrl -> total seconds
-        var inflight = {};     // linkUrl -> promise
-        var cardRefs = {};     // linkUrl -> [{ runtimeEl, sepEl, poster, newTag }]
+        var partsCache = {};
+        var durationSec = {};
+        var inflight = {};
+        var cardRefs = {};
         var saveTimer = null;
         var durationToken = 0;
         var lastFocus = null;
         var current = { game: null, parts: [], playing: -1 };
         var overlayMouseDown = false;
 
-        /* ---------- URL state ---------- */
         var params = new URLSearchParams(window.location.search);
         (function () {
             var s = (params.get('status') || '').toLowerCase();
@@ -395,7 +390,6 @@
             history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
         }
 
-        /* ---------- helpers ---------- */
         var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
         function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
 
@@ -480,7 +474,6 @@
             return !!c && c.parts.some(function (p) { return p.publishedAt && isRecent(p.publishedAt); });
         }
 
-        /* ---------- parts cache + fetching ---------- */
         function loadCache() {
             try { localStorage.removeItem(OLD_CACHE_KEY); } catch (e) {}
             try {
@@ -494,12 +487,12 @@
                         durationSec[url] = sumSeconds(e.parts);
                     }
                 });
-            } catch (err) { /* ignore corrupt cache */ }
+            } catch (err) {}
         }
         function queueSaveCache() {
             clearTimeout(saveTimer);
             saveTimer = setTimeout(function () {
-                try { localStorage.setItem(CACHE_KEY, JSON.stringify(partsCache)); } catch (err) { /* quota or private mode */ }
+                try { localStorage.setItem(CACHE_KEY, JSON.stringify(partsCache)); } catch (err) {}
             }, 1500);
         }
 
@@ -571,7 +564,6 @@
             return urls;
         }
 
-        // Runtime sorting needs every playlist's duration, so load them all (4 at a time).
         function prepareDurationSort() {
             var urls = missingParts();
             if (!urls.length) return;
@@ -592,7 +584,6 @@
             });
         }
 
-        /* ---------- sort + filter ---------- */
         function sortGames(games, key) {
             var list = games.slice();
 
@@ -650,7 +641,6 @@
             return null;
         }
 
-        /* ---------- stats + tabs ---------- */
         function computeStats() {
             statusCounts = { all: allGames.length, Finished: 0, Unfinished: 0, Backlog: 0 };
             var sum = 0, rated = 0;
@@ -669,7 +659,6 @@
             });
         }
 
-        /* ---------- grid ---------- */
         function renderSkeletons(n) {
             var frag = document.createDocumentFragment();
             for (var i = 0; i < (n || 18); i++) {
@@ -837,7 +826,6 @@
                 return;
             }
 
-            // Build consecutive groups so each header can show its count.
             var grouped = !isDurationSort(currentSort) && currentSort !== 'az' && currentSort !== 'za';
             var groups = [];
             filtered.forEach(function (g) {
@@ -863,7 +851,6 @@
             lazyCards.forEach(function (el) { lazyObserver.observe(el); });
         }
 
-        /* ---------- modal ---------- */
         function isModalOpen() { return dom.overlay.classList.contains('active'); }
 
         function openGame(game) {
@@ -1078,7 +1065,6 @@
             if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
 
-        /* ---------- structured data ---------- */
         function injectStructuredData() {
             var items = allGames.filter(hasLink).map(function (g, i) {
                 return { '@type': 'ListItem', position: i + 1, name: g.game, url: g.linkUrl };
@@ -1098,7 +1084,6 @@
             document.head.appendChild(script);
         }
 
-        /* ---------- load ---------- */
         function loadGamesData() {
             renderSkeletons();
             fetch(API_URL + '?t=' + Date.now())
@@ -1119,7 +1104,6 @@
                     injectStructuredData();
                     if (isDurationSort(currentSort)) prepareDurationSort();
 
-                    // Deep link (?game=...) opens once, straight from the full list.
                     if (openGameName) {
                         var wanted = openGameName.toLowerCase();
                         var match = allGames.filter(function (g) { return g.game.toLowerCase() === wanted; })[0];
@@ -1136,7 +1120,6 @@
                 });
         }
 
-        /* ---------- events ---------- */
         dom.tabs.addEventListener('click', function (e) {
             var btn = e.target.closest('.tab');
             if (!btn) return;
